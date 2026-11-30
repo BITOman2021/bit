@@ -13,5 +13,10 @@
     "corporate-legal@claude-for-legal": true,
     "employment-legal@claude-for-legal": true,
     "ip-legal@claude-for-legal": true
+  },
+  "model": "sonnet",
+  "advisorModel": "opus",
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
   }
 }
