@@ -15,7 +15,9 @@ const AR = ['الجناح', 'الثلجي', 'العالمية'];
 const inOutCubic = Easing.bezier(0.65, 0, 0.35, 1);
 const outCubic = Easing.bezier(0.33, 1, 0.68, 1);
 
-export const SceneLockup: React.FC = () => {
+export type LockProps = { service?: { num: string; name: string } };
+
+export const SceneLockup: React.FC<LockProps> = ({ service }) => {
   const frame = useCurrentFrame();
   const t = frame / D;
 
@@ -85,7 +87,15 @@ export const SceneLockup: React.FC = () => {
           WE BUILD YOUR VISION
         </div>
 
-        <div style={{ position: 'absolute', left: 0, right: 0, top: 1480, textAlign: 'center', opacity: contactIn, transform: `translateY(${((1 - contactIn) * 16).toFixed(1)}px)` }}>
+        {service ? (
+          <div style={{ position: 'absolute', left: 0, right: 0, top: 1372, textAlign: 'center', opacity: tagIn, transform: `translateY(${((1 - tagIn) * 12).toFixed(1)}px)` }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 22, padding: '10px 34px', border: `1.5px solid ${alpha(C.gold, 0.7)}`, direction: 'rtl' }}>
+              <span style={{ fontFamily: FONT.kufi, fontWeight: 700, fontSize: 40, color: C.ink }}>{service.name}</span>
+              <span style={{ fontFamily: FONT.cinzel, fontSize: 30, color: C.gold2, direction: 'ltr' }}>{service.num} / 05</span>
+            </span>
+          </div>
+        ) : null}
+        <div style={{ position: 'absolute', left: 0, right: 0, top: service ? 1530 : 1480, textAlign: 'center', opacity: contactIn, transform: `translateY(${((1 - contactIn) * 16).toFixed(1)}px)` }}>
           <div style={{ fontFamily: FONT.cinzel, fontSize: 64, color: C.gold2, direction: 'ltr' }}>+968 9508 7873</div>
           <div style={{ fontFamily: FONT.plex, fontSize: 32, color: alpha(C.ink, 0.85), marginTop: 18, direction: 'ltr' }}>@gsw.oman  ·  snow.wing.oman@gmail.com</div>
         </div>

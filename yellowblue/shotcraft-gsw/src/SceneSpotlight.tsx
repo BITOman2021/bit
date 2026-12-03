@@ -16,11 +16,12 @@ const CW = 300;
 const CH = 375;
 const XS = [54, 390, 726];
 const YS = [120, 531, 942];
-const FILES = [
-  ['chk-1', 's6-2', 's6-3'],
-  ['gsw-2', 'gsw-1', 'gsw-3'],
-  ['gsw-4', 'gsw-5', 'gsw-6'],
-];
+export type SpotProps = { hero: string; wall: string[]; note: [string, string] };
+export const DEFAULT_SPOT: SpotProps = {
+  hero: 'gsw-1',
+  wall: ['chk-1', 's6-2', 's6-3', 'gsw-2', 'gsw-3', 'gsw-4', 'gsw-5', 'gsw-6'],
+  note: ['نبني', 'رؤيتك'],
+};
 const CARD = { x: XS[1], y: YS[1], w: CW, h: CH };
 const MCX = CARD.x + CW / 2; // 540
 const MCY = CARD.y + CH / 2; // 718.5
@@ -49,21 +50,26 @@ const KEYS: CamKey[] = [
 // Screen position of a page point at the wide (pre-push) framing.
 const wide = (x: number, y: number) => ({ x: 540 + (x - 540) * 0.96, y: 960 + (y - 720) * 0.96 });
 
-const Wall: React.FC = () => (
+const Wall: React.FC<{ wall: string[] }> = ({ wall }) => (
   <>
     <div style={{
       position: 'absolute', left: -600, top: -600, width: PAGE_W + 1200, height: PAGE_H + 1200,
       background: `radial-gradient(ellipse at 50% 45%, #1b2026 0%, #121519 55%, #0b0d10 100%)`,
     }} />
-    {FILES.flatMap((row, r) => row.map((f, c) => (r === 1 && c === 1 ? null : (
-      <div key={f} style={{ position: 'absolute', left: XS[c], top: YS[r], width: CW, height: CH, borderRadius: RADIUS, overflow: 'hidden', boxShadow: '0 18px 40px rgba(0,0,0,0.55)' }}>
+    {[0, 1, 2].flatMap((r) => [0, 1, 2].map((c) => {
+      if (r === 1 && c === 1) return null;
+      const f = wall[r * 3 + c - (r * 3 + c > 4 ? 1 : 0)];
+      return (
+      <div key={`${f}-${r}-${c}`} style={{ position: 'absolute', left: XS[c], top: YS[r], width: CW, height: CH, borderRadius: RADIUS, overflow: 'hidden', boxShadow: '0 18px 40px rgba(0,0,0,0.55)' }}>
         <Img src={staticFile(`tex/${f}.jpg`)} style={{ width: '100%', height: '100%', display: 'block' }} />
       </div>
-    ))))}
+      );
+    }))}
   </>
 );
 
-export const SceneSpotlight: React.FC = () => {
+export const SceneSpotlight: React.FC<Partial<SpotProps>> = (props) => {
+  const { hero, wall, note } = { ...DEFAULT_SPOT, ...props };
   const frame = useCurrentFrame();
   const cam = camKeys(KEYS, frame, PUSH_EASE);
 
@@ -121,7 +127,7 @@ export const SceneSpotlight: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: C.bg }}>
       <VCam cam={cam} pageW={PAGE_W} pageH={PAGE_H} bg={C.bg}>
-        <Wall />
+        <Wall wall={wall} />
         <div style={{ position: 'absolute', left: -600, right: -600, bottom: 0, height: 6, background: 'rgba(255,240,220,0.7)', filter: 'blur(6px)', opacity: rimOn }} />
 
         {/* Page-space dark field with a poster-shaped soft hole (light hugs the hero poster edge-to-edge). */}
@@ -155,7 +161,7 @@ export const SceneSpotlight: React.FC = () => {
             transform: `translateZ(${(z + 2).toFixed(2)}px) scale(${press})`, transformOrigin: 'center center', transformStyle: 'preserve-3d',
           }}>
             <div style={{ position: 'absolute', inset: 0, borderRadius: RADIUS, overflow: 'hidden', boxShadow: landed ? 'none' : shadow }}>
-              <Img src={staticFile('tex/gsw-1.jpg')} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' }} />
+              <Img src={staticFile(`tex/${hero}.jpg`)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' }} />
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(200deg, rgba(255,238,212,0.22), rgba(255,238,212,0) 45%, rgba(20,16,10,0.08) 100%)', opacity: lift }} />
             </div>
             <div style={{
@@ -216,10 +222,10 @@ export const SceneSpotlight: React.FC = () => {
               opacity: noteIn, filter: noteIn < 1 ? `blur(${((1 - noteIn) * 4).toFixed(2)}px)` : undefined,
               fontFamily: FONT.kufi, fontWeight: 700, fontSize: 46, lineHeight: 1.5, color: C.ink, whiteSpace: 'nowrap',
             }}>
-              <span style={{ textShadow: '0 2px 14px rgba(0,0,0,0.6)' }}>نبني </span>
+              <span style={{ textShadow: '0 2px 14px rgba(0,0,0,0.6)' }}>{note[0]} </span>
               <span style={{ position: 'relative', display: 'inline-block', padding: '0 8px' }}>
                 <span style={{ position: 'absolute', right: 0, top: '18%', bottom: '8%', width: `${(hl * 100).toFixed(2)}%`, background: C.gold, borderRadius: 4 }} />
-                <span style={{ position: 'relative', color: hl > 0.55 ? C.bg : C.ink }}>رؤيتك</span>
+                <span style={{ position: 'relative', color: hl > 0.55 ? C.bg : C.ink }}>{note[1]}</span>
               </span>
             </div>
           </div>
