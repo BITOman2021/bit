@@ -1,17 +1,17 @@
 # Graph Report - bit  (2026-12-05)
 
 ## Corpus Check
-- 238 files · ~107,827 words
+- 238 files · ~107,958 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 98 file(s) not represented in the graph (top: .ttf 56, (none) 12, .xml 7)
 
 ## Summary
-- 2680 nodes · 4739 edges · 143 communities (109 shown, 34 thin omitted)
+- 2681 nodes · 4740 edges · 144 communities (111 shown, 33 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 185 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4e6b8aef`
+- Built from commit: `8e17a556`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -42,7 +42,7 @@
 - frontend/package.json
 - OmniRoute — CLI Providers & Keys
 - Admin lifecycle
-- subprocess
+- make_voice_elevenlabs.py
 - remotion/package.json
 - Subcommands
 - Endpoints
@@ -52,15 +52,15 @@
 - characters.py
 - Subcommands
 - Subcommands
-- make_voice_elevenlabs.py
+- storage.py
 - shotcraft-gsw/package.json
 - Endpoints
-- make_audio.py
+- samkidz.py
 - Subcommands
 - pubspec.yaml
 - Subcommands
 - Subcommands
-- lipsync.py
+- imageops.py
 - llm.py
 - compilerOptions
 - Endpoints
@@ -125,7 +125,7 @@
 - omni-proxies/SKILL.md
 - omni-tunnels/SKILL.md
 - package:flutter/material.dart
-- Settings
+- jobs.py
 - ruflo
 - فهرس الموسيقى (7 مقطوعات من المالك)
 - MainActivity.kt
@@ -149,6 +149,7 @@
 - music/README.md
 - shotcraft-gsw/README.md
 - scripts.md
+- upload
 
 ## God Nodes (most connected - your core abstractions)
 1. `Table of contents` - 139 edges
@@ -159,29 +160,29 @@
 6. `Table of contents` - 69 edges
 7. `useApp()` - 47 edges
 8. `Subcommands` - 38 edges
-9. `owned()` - 36 edges
-10. `Project` - 36 edges
+9. `Project` - 36 edges
+10. `owned()` - 36 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `API reference` --references--> `generate()`  [INFERRED]
   ai-cartoon-studio/docs/API.md → ai-cartoon-studio/backend/app/services/story.py
 - `API reference` --references--> `synthesize()`  [INFERRED]
   ai-cartoon-studio/docs/API.md → ai-cartoon-studio/backend/app/engines/tts.py
-- `current_user()` --uses--> `AuthSession`  [INFERRED]
-  ai-cartoon-studio/backend/app/deps.py → ai-cartoon-studio/backend/app/models.py
-- `current_user()` --uses--> `User`  [INFERRED]
-  ai-cartoon-studio/backend/app/deps.py → ai-cartoon-studio/backend/app/models.py
-- `admin_user()` --uses--> `User`  [INFERRED]
-  ai-cartoon-studio/backend/app/deps.py → ai-cartoon-studio/backend/app/models.py
+- `patch_user()` --uses--> `AuthSession`  [INFERRED]
+  ai-cartoon-studio/backend/app/routers/admin.py → ai-cartoon-studio/backend/app/models.py
+- `dashboard()` --uses--> `Project`  [INFERRED]
+  ai-cartoon-studio/backend/app/routers/admin.py → ai-cartoon-studio/backend/app/models.py
+- `overview()` --uses--> `Project`  [INFERRED]
+  ai-cartoon-studio/backend/app/routers/admin.py → ai-cartoon-studio/backend/app/models.py
 
 ## Import Cycles
 - 2-file cycle: `ai-cartoon-studio/backend/app/engines/comfyui.py -> ai-cartoon-studio/backend/app/engines/registry.py -> ai-cartoon-studio/backend/app/engines/comfyui.py`
-- 2-file cycle: `ai-cartoon-studio/backend/app/engines/lipsync.py -> ai-cartoon-studio/backend/app/engines/registry.py -> ai-cartoon-studio/backend/app/engines/lipsync.py`
-- 2-file cycle: `ai-cartoon-studio/backend/app/engines/llm.py -> ai-cartoon-studio/backend/app/engines/registry.py -> ai-cartoon-studio/backend/app/engines/llm.py`
-- 2-file cycle: `ai-cartoon-studio/backend/app/engines/registry.py -> ai-cartoon-studio/backend/app/engines/tts.py -> ai-cartoon-studio/backend/app/engines/registry.py`
 - 2-file cycle: `ai-cartoon-studio/backend/app/engines/imageops.py -> ai-cartoon-studio/backend/app/engines/registry.py -> ai-cartoon-studio/backend/app/engines/imageops.py`
+- 2-file cycle: `ai-cartoon-studio/backend/app/engines/lipsync.py -> ai-cartoon-studio/backend/app/engines/registry.py -> ai-cartoon-studio/backend/app/engines/lipsync.py`
+- 2-file cycle: `ai-cartoon-studio/backend/app/engines/registry.py -> ai-cartoon-studio/backend/app/engines/tts.py -> ai-cartoon-studio/backend/app/engines/registry.py`
+- 2-file cycle: `ai-cartoon-studio/backend/app/engines/llm.py -> ai-cartoon-studio/backend/app/engines/registry.py -> ai-cartoon-studio/backend/app/engines/llm.py`
 
-## Communities (143 total, 34 thin omitted)
+## Communities (144 total, 33 thin omitted)
 
 ### Community 0 - "Table of contents"
 Cohesion: 0.01
@@ -216,8 +217,8 @@ Cohesion: 0.06
 Nodes (56): alpha(), C, Cam, CamKey, camKeys(), clampOpt, Dust(), EASE (+48 more)
 
 ### Community 8 - "admin.py"
-Cohesion: 0.07
-Nodes (22): Base, get_db(), init_engine(), admin_user(), current_user(), health(), lifespan(), migrate() (+14 more)
+Cohesion: 0.11
+Nodes (16): Base, get_db(), admin_user(), Activity, Asset, Setting, activity(), backup() (+8 more)
 
 ### Community 9 - "test_media.py"
 Cohesion: 0.08
@@ -233,23 +234,23 @@ Nodes (28): {chromium}, fs, {chromium}, fs, {chromium}, fs, {chromium}, path (+2
 
 ### Community 12 - "auth.py"
 Cohesion: 0.11
-Nodes (28): log_activity(), AuthSession, ResetToken, patch_user(), change_password(), ChangePw, forgot(), Forgot (+20 more)
+Nodes (29): current_user(), log_activity(), AuthSession, ResetToken, change_password(), ChangePw, forgot(), Forgot (+21 more)
 
 ### Community 13 - "User"
-Cohesion: 0.13
-Nodes (26): owned(), Project, Revision, User, rename(), upload(), create(), delete() (+18 more)
+Cohesion: 0.20
+Nodes (19): owned(), now(), Project, Revision, rename(), create(), delete(), duplicate() (+11 more)
 
 ### Community 14 - "Subcommands"
 Cohesion: 0.05
 Nodes (40): `context-eng`, `context-eng add`, `context-eng analytics`, `context-eng assignments <id>`, `context-eng caveman`, `context-eng combos`, `context-eng config`, `context-eng config` (+32 more)
 
 ### Community 15 - "jobs.py"
-Cohesion: 0.13
-Nodes (22): session_scope(), load_workflow(), sub(), EngineUnavailable, Job, now(), apply_low_resource(), estimate() (+14 more)
+Cohesion: 0.21
+Nodes (12): session_scope(), Job, Ctx, dims(), h_animate(), h_image(), h_lipsync(), h_render() (+4 more)
 
 ### Community 16 - "studio.py"
-Cohesion: 0.12
-Nodes (28): Asset, adict(), delete(), file(), list_assets(), cancel(), create_job(), engines() (+20 more)
+Cohesion: 0.17
+Nodes (23): User, adict(), cancel(), create_job(), engines(), estimate(), EstimateIn, get_job() (+15 more)
 
 ### Community 17 - "Subcommands"
 Cohesion: 0.05
@@ -264,8 +265,8 @@ Cohesion: 0.06
 Nodes (33): `backup`, `backup auto`, `backup create`, `backup disable`, `backup enable`, `backup restore [backupId]`, `backup status`, `cloud agents` (+25 more)
 
 ### Community 20 - "video.py"
-Cohesion: 0.11
-Nodes (17): kind_for(), probe(), _s3(), save_upload(), validate_file(), _asset(), build_ass(), build_srt() (+9 more)
+Cohesion: 0.23
+Nodes (12): _asset(), build_ass(), build_srt(), _has_audio(), _motion_filter(), render_scene(), render_timeline(), resolve_scenes() (+4 more)
 
 ### Community 21 - "Subcommands"
 Cohesion: 0.06
@@ -287,9 +288,9 @@ Nodes (29): API key management (OmniRoute keys), Compression (CLI), Configured p
 Cohesion: 0.07
 Nodes (29): Admin lifecycle, Autostart (system tray / startup), Backup & restore, CLI capability skills, Config & environment, Connection, `dashboard`, Diagnostics (+21 more)
 
-### Community 26 - "subprocess"
-Cohesion: 0.13
-Nodes (12): audio_envelope(), render_audio_reactive(), _font_path(), render(), _wrap(), write_wav(), db(), main() (+4 more)
+### Community 26 - "make_voice_elevenlabs.py"
+Cohesion: 0.07
+Nodes (43): audio_envelope(), render_audio_reactive(), _font_path(), render(), _wrap(), add(), cue(), hz() (+35 more)
 
 ### Community 27 - "remotion/package.json"
 Cohesion: 0.09
@@ -316,7 +317,7 @@ Cohesion: 0.08
 Nodes (23): Authentication, Disable compression, Enable Caveman (prose / chat), Enable RTK (best for coding agents), Enable stacked mode (maximum savings), Endpoints, Errors, GET /api/compression/engines (+15 more)
 
 ### Community 33 - "characters.py"
-Cohesion: 0.18
+Cohesion: 0.19
 Nodes (12): Character, cdict(), CharIn, CharPatch, create(), delete(), get(), list_chars() (+4 more)
 
 ### Community 34 - "Subcommands"
@@ -327,9 +328,9 @@ Nodes (22): `keys`, `keys add <provider> [apiKey]`, `keys expiration`, `keys lis
 Cohesion: 0.09
 Nodes (22): `audit`, `audit export <file>`, `audit get <id>`, `audit search <query>`, `audit stats`, `audit tail`, `logs`, Overview (+14 more)
 
-### Community 36 - "make_voice_elevenlabs.py"
-Cohesion: 0.22
-Nodes (13): all_lines(), build_master_stem(), call(), create(), design(), duration(), ffmpeg(), generate() (+5 more)
+### Community 36 - "storage.py"
+Cohesion: 0.20
+Nodes (11): load_workflow(), sub(), h_video_ai(), abs_path(), delete_asset_file(), kind_for(), probe(), register_file() (+3 more)
 
 ### Community 37 - "shotcraft-gsw/package.json"
 Cohesion: 0.12
@@ -339,9 +340,9 @@ Nodes (21): dependencies, react@19.2.7, react-dom@19.2.7, remotion@4.0.484, @rem
 Cohesion: 0.10
 Nodes (20): Authentication, Claude Desktop config, Core tool examples (live catalog: 110 tools), Cursor / VS Code config, DELETE /api/mcp/stream, Endpoints, GET /api/mcp/audit, GET /api/mcp/audit/stats (+12 more)
 
-### Community 39 - "make_audio.py"
-Cohesion: 0.23
-Nodes (18): add(), cue(), hz(), lowpass(), make_music(), make_sfx(), boing(), chime() (+10 more)
+### Community 39 - "samkidz.py"
+Cohesion: 0.18
+Nodes (7): bible(), Episode, episode_status(), import_character(), new_episode(), overview(), workspace()
 
 ### Community 40 - "Subcommands"
 Cohesion: 0.10
@@ -359,13 +360,13 @@ Nodes (18): `batches`, `batches cancel <batchId>`, `batches create`, `batches er
 Cohesion: 0.11
 Nodes (18): `compression`, `compression add`, `compression combos`, `compression configure`, `compression engine`, `compression get`, `compression language-packs`, `compression list` (+10 more)
 
-### Community 44 - "lipsync.py"
-Cohesion: 0.16
-Nodes (8): describe(), edit(), remove_background(), upscale(), describe(), _ext_cmd(), all_engines(), EngineInfo
+### Community 44 - "imageops.py"
+Cohesion: 0.28
+Nodes (3): edit(), remove_background(), upscale()
 
 ### Community 45 - "llm.py"
-Cohesion: 0.20
-Nodes (13): describe(), gateway_generate(), gateway_health(), generate(), _hdr(), ollama_generate(), ollama_health(), parse_json() (+5 more)
+Cohesion: 0.19
+Nodes (14): describe(), gateway_generate(), gateway_health(), generate(), _hdr(), ollama_generate(), ollama_health(), parse_json() (+6 more)
 
 ### Community 46 - "compilerOptions"
 Cohesion: 0.11
@@ -428,8 +429,8 @@ Cohesion: 0.17
 Nodes (11): Authentication, Available skills, Call example (JSON-RPC 2.0), Discovery, Endpoints, Errors, OmniRoute — A2A Protocol, Overview (+3 more)
 
 ### Community 61 - "comfyui.py"
-Cohesion: 0.29
-Nodes (7): base_values(), _client(), describe(), health(), run_workflow(), upload_image(), workflow_exists()
+Cohesion: 0.15
+Nodes (12): base_values(), _client(), describe(), health(), run_workflow(), upload_image(), workflow_exists(), describe() (+4 more)
 
 ### Community 62 - "details_body.dart"
 Cohesion: 0.18
@@ -611,6 +612,10 @@ Nodes (4): Authentication, Endpoints, Overview, Payloads
 Cohesion: 0.40
 Nodes (4): Authentication, Endpoints, Overview, Payloads
 
+### Community 109 - "jobs.py"
+Cohesion: 0.09
+Nodes (11): _env(), Settings, init_engine(), health(), lifespan(), migrate(), unhandled(), apply_low_resource() (+3 more)
+
 ### Community 110 - "ruflo"
 Cohesion: 0.50
 Nodes (3): npx, ruflo, @claude-flow/cli
@@ -619,25 +624,29 @@ Nodes (3): npx, ruflo, @claude-flow/cli
 Cohesion: 0.50
 Nodes (3): فهرس الموسيقى (7 مقطوعات من المالك), قواعد التركيب, نقاط بداية جاهزة (ثانية) لمقاطع 14 إلى 16 ثانية
 
+### Community 143 - "upload"
+Cohesion: 0.25
+Nodes (4): delete(), file(), list_assets(), upload()
+
 ## Knowledge Gaps
-- **34 isolated node(s):** `npx`, `@claude-flow/cli`, `UIKit`, `Flutter`, `kBackgroundColor` (+29 more)
+- **34 isolated node(s):** `build`, `main`, `build`, `detailsAppBar`, `product` (+29 more)
   These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1778 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **34 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **33 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `User` connect `User` to `characters.py`, `admin.py`, `auth.py`, `jobs.py`, `studio.py`?**
-  _High betweenness centrality (0.005) - this node is a cross-community bridge._
+- **Why does `Table of contents` connect `Table of contents` to `omni-inference/SKILL.md`?**
+  _High betweenness centrality (0.006) - this node is a cross-community bridge._
 - **Are the 68 inferred relationships involving `User` (e.g. with `admin_user()` and `current_user()`) actually correct?**
   _`User` has 68 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `npx`, `@claude-flow/cli`, `UIKit` to the rest of the system?**
+- **What connects `build`, `main`, `build` to the rest of the system?**
   _34 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Table of contents` be split into smaller, more focused modules?**
   _Cohesion score 0.014388489208633094 - nodes in this community are weakly interconnected._
-- **Why does `Table of contents` connect `Table of contents` to `omni-settings/SKILL.md`?**
-  _High betweenness centrality (0.003) - this node is a cross-community bridge._
+- **Why does `User` connect `studio.py` to `characters.py`, `samkidz.py`, `admin.py`, `auth.py`, `User`, `jobs.py`, `upload`?**
+  _High betweenness centrality (0.004) - this node is a cross-community bridge._
 - **Should `useApp` be split into smaller, more focused modules?**
   _Cohesion score 0.05549592099613568 - nodes in this community are weakly interconnected._
-- **Why does `upload()` connect `User` to `admin.py`, `studio.py`, `video.py`?**
-  _High betweenness centrality (0.002) - this node is a cross-community bridge._
+- **Should `Table of contents` be split into smaller, more focused modules?**
+  _Cohesion score 0.014814814814814815 - nodes in this community are weakly interconnected._
