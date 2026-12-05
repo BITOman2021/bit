@@ -214,6 +214,7 @@ def test_samkidz_workspace(client, user):
     h = user[0]
     ov = client.get("/api/samkidz", headers=h).json()
     assert ov["missing_references"] == ["Sami", "Sarah", "Birro", "Bony", "Safsoof"]
+    assert ov["lead_character"] == "Sami" and ov["workspace"]["data"]["lead_character"] == "Sami"
     raw = png_bytes((250, 200, 50), (300, 300))
     r = client.post("/api/samkidz/characters/import", headers=h, data={"name": "Bony", "description": "reference"}, files={"file": ("bony.png", raw)})
     assert r.status_code == 200 and r.json()["reference_locked"]
@@ -223,7 +224,7 @@ def test_samkidz_workspace(client, user):
     assert client.post("/api/samkidz/characters/import", headers=h, data={"name": "Bony"}, files={"file": ("l.png", raw)}).status_code == 409
     assert "Bony" not in client.get("/api/samkidz", headers=h).json()["missing_references"]
     ep = client.post("/api/samkidz/episodes", headers=h, json={"name": "الحلقة 1"}).json()
-    assert ep["kind"] == "samkidz_episode" and ep["data"]["number"] == 1
+    assert ep["kind"] == "samkidz_episode" and ep["data"]["number"] == 1 and ep["data"]["lead_character"] == "Sami"
     assert client.patch(f"/api/samkidz/episodes/{ep['id']}/status", headers=h, json={"status": "production"}).json()["status"] == "production"
     assert client.patch(f"/api/samkidz/episodes/{ep['id']}/status", headers=h, json={"status": "bogus"}).status_code == 422
     assert not any(p["kind"] != "general" for p in client.get("/api/projects", headers=h).json())  # episodes not mixed into general projects

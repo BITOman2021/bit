@@ -126,9 +126,9 @@
     "semantic_hash": ""
   },
   "ai-cartoon-studio/backend/app/routers/samkidz.py": {
-    "mtime": 1796497894.0068803,
-    "seen": 1796497923.1025074,
-    "ast_hash": "3ddabf7ad5c3a9fdb63cec7af6156ce4",
+    "mtime": 1796498144.9813874,
+    "seen": 1796498155.709628,
+    "ast_hash": "bdd61f6d3d62aa8e00fff257a896c0cb",
     "semantic_hash": ""
   },
   "ai-cartoon-studio/backend/app/routers/studio.py": {
@@ -216,9 +216,9 @@
     "semantic_hash": ""
   },
   "ai-cartoon-studio/backend/tests/test_media.py": {
-    "mtime": 1796497894.0078216,
-    "seen": 1796497923.1025214,
-    "ast_hash": "e06413c02696b47188937f6101ad5920",
+    "mtime": 1796498144.9837356,
+    "seen": 1796498155.7096455,
+    "ast_hash": "6c45ea575f46f4be7f577db7c369a00b",
     "semantic_hash": ""
   },
   "ai-cartoon-studio/backend/workflows/img2img_sdxl.json": {
@@ -543,216 +543,6 @@
     "mtime": 1796497024.9849417,
     "seen": 1796497096.1324966,
     "ast_hash": "84149fb531e55137ea0c16866530bb50",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/package.json": {
-    "mtime": 1796497025.211576,
-    "seen": 1796497096.1324973,
-    "ast_hash": "7708326e90e7a36053960fcfd3db2638",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/remotion.config.ts": {
-    "mtime": 1796497025.3384242,
-    "seen": 1796497096.1324985,
-    "ast_hash": "9d224639addfefbbb66ca4bca8195307",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/scripts/export_deliverables.sh": {
-    "mtime": 1796497025.3384242,
-    "seen": 1796497096.1324992,
-    "ast_hash": "04adb3850679fc84c405b50d384bdfaa",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/scripts/make_audio.py": {
-    "mtime": 1796497025.3389108,
-    "seen": 1796497096.1325,
-    "ast_hash": "6adcdc0c1689c17a58c086ca07c513d3",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/scripts/make_voice_elevenlabs.py": {
-    "mtime": 1796497025.3389108,
-    "seen": 1796497096.1325006,
-    "ast_hash": "02c660d52a76c5e476703eda89f2dc66",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/scripts/preview.sh": {
-    "mtime": 1796497025.3389108,
-    "seen": 1796497096.1325016,
-    "ast_hash": "8f1e4bb51bafac00000e01828c267ead",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/scripts/qc_report.py": {
-    "mtime": 1796497025.3389108,
-    "seen": 1796497096.1325023,
-    "ast_hash": "642a2991cf8823841094e11368420216",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/scripts/scan-voice.mjs": {
-    "mtime": 1796497025.3389108,
-    "seen": 1796497096.132503,
-    "ast_hash": "6a585e06fa781da48d89ed5c2c692f8f",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/Root.tsx": {
-    "mtime": 1796497025.3389108,
-    "seen": 1796497096.1325042,
-    "ast_hash": "d3bd63937c040cf52879bde05e587548",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/audio/AudioTimeline.tsx": {
-    "mtime": 1796497025.339151,
-    "seen": 1796497096.1325052,
-    "ast_hash": "478eda140f5b09ae8f6e97ee9d0f5646",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/audio/timeline.ts": {
-    "mtime": 1796497025.3391714,
-    "seen": 1796497096.132506,
-    "ast_hash": "20a2c717219325a209d8e172e422d7fa",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/audio/voice-manifest.json": {
-    "mtime": 1796497025.3391714,
-    "seen": 1796497096.1325066,
-    "ast_hash": "db7fdfc3f9f47ded23a752172e1b1fe1",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/components/branding/ChannelLogo.tsx": {
-    "mtime": 1796497025.339219,
-    "seen": 1796497096.1325073,
-    "ast_hash": "ec3099f2c9554044c874181e23ff445b",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/components/branding/Text.tsx": {
-    "mtime": 1796497025.339253,
-    "seen": 1796497096.1325085,
-    "ast_hash": "563cd30332814fefb8f983a1e29aa6e2",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/components/branding/fonts.ts": {
-    "mtime": 1796497025.339253,
-    "seen": 1796497096.1325092,
-    "ast_hash": "258d6db1d0b33d77afa0922ac4415529",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/components/characters/Cutout.tsx": {
-    "mtime": 1796497025.339253,
-    "seen": 1796497096.13251,
-    "ast_hash": "ab36f5c4bb9badd4148f562d5ba35be6",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/components/characters/index.tsx": {
-    "mtime": 1796497025.3393312,
-    "seen": 1796497096.1325107,
-    "ast_hash": "7c9fc3fd84dd014032ad0db167e8599c",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/components/effects/MagicalBackground.tsx": {
-    "mtime": 1796497025.3393312,
-    "seen": 1796497096.1325114,
-    "ast_hash": "fe02a9b57888cb9de1b4930fcdae997f",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/components/effects/Particles.tsx": {
-    "mtime": 1796497025.3394136,
-    "seen": 1796497096.1325123,
-    "ast_hash": "dbb1aca646802d7b2e90794593106e94",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/components/effects/SceneTransition.tsx": {
-    "mtime": 1796497025.3394136,
-    "seen": 1796497096.132513,
-    "ast_hash": "815a789af2eff3ef05b8fad676ebe13c",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/compositions/LoliKidsLaunch.tsx": {
-    "mtime": 1796497025.3394136,
-    "seen": 1796497096.1325138,
-    "ast_hash": "3df63f6a9f3fc7dc0b5146010f011d84",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/data/storyboard.json": {
-    "mtime": 1796497025.3394136,
-    "seen": 1796497096.1325145,
-    "ast_hash": "8466df43c5b603e8906752be968534d5",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/data/storyboard.ts": {
-    "mtime": 1796497025.3395696,
-    "seen": 1796497096.1325154,
-    "ast_hash": "9d4be745efcca1d8a543e50eaa6e06f5",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/data/voice_presets.json": {
-    "mtime": 1796497025.3395696,
-    "seen": 1796497096.1325161,
-    "ast_hash": "067642f96d157e152e98c51a6dd4f3dc",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/index.ts": {
-    "mtime": 1796497025.3395696,
-    "seen": 1796497096.1325169,
-    "ast_hash": "ae309a76b0191af50e6e2fb05c305667",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/lib/anim.ts": {
-    "mtime": 1796497025.3395696,
-    "seen": 1796497096.1325176,
-    "ast_hash": "9d5e8414d9bd278d3ab3dac28f15d8ed",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/lib/useT.ts": {
-    "mtime": 1796497025.3396454,
-    "seen": 1796497096.1325183,
-    "ast_hash": "500d387f60fd8f90004ecd9342738535",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/scenes/Scene01Welcome.tsx": {
-    "mtime": 1796497025.3396454,
-    "seen": 1796497096.1325274,
-    "ast_hash": "fdda158f6ab9d44b4febdfc8429f6c04",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/scenes/Scene02Friends.tsx": {
-    "mtime": 1796497025.339688,
-    "seen": 1796497096.132528,
-    "ast_hash": "b981f4d4da4ffc1f171bbc3401ddf769",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/scenes/Scene03Learning.tsx": {
-    "mtime": 1796497025.339688,
-    "seen": 1796497096.1325288,
-    "ast_hash": "fd40e9a9652fb31f8bedb4fa55924e18",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/scenes/Scene04Values.tsx": {
-    "mtime": 1796497025.339688,
-    "seen": 1796497096.1325297,
-    "ast_hash": "2dc982da06d3687e97a7911ec646404a",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/scenes/Scene05Subscribe.tsx": {
-    "mtime": 1796497025.339688,
-    "seen": 1796497096.1325305,
-    "ast_hash": "b3a2e5c45bfe1790e49b0e1d8f99dbd6",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/src/scenes/Scene06Finale.tsx": {
-    "mtime": 1796497025.339688,
-    "seen": 1796497096.1325312,
-    "ast_hash": "7396d84faed8eddcb600bfb87d3b5733",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/tsconfig.json": {
-    "mtime": 1796497025.339688,
-    "seen": 1796497096.132532,
-    "ast_hash": "af3b4be10619cb5766a5ade518e2e6f6",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/scripts/extract_characters.py": {
-    "mtime": 1796497025.339688,
-    "seen": 1796497096.1325326,
-    "ast_hash": "9a3d8b34c3456e31a6706d4e487972a9",
     "semantic_hash": ""
   },
   "pubspec.yaml": {
@@ -1284,9 +1074,9 @@
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1796497256.4425156,
-    "seen": 1796497768.0084066,
-    "ast_hash": "9d66f1e184844593facad5d9cc8ed866",
+    "mtime": 1796498144.9844306,
+    "seen": 1796498155.7097893,
+    "ast_hash": "c8c1cdeeb0eb3745811fa48518a1c4c8",
     "semantic_hash": ""
   },
   "README.md": {
@@ -1356,15 +1146,15 @@
     "semantic_hash": ""
   },
   "ai-cartoon-studio/docs/USER_GUIDE_AR.md": {
-    "mtime": 1796497894.008144,
-    "seen": 1796497923.1026926,
-    "ast_hash": "9418eca55544604fe7e7321b5e04dcaf",
+    "mtime": 1796498144.9840672,
+    "seen": 1796498155.7098002,
+    "ast_hash": "05841a7e870ec46fb0094cf317491e04",
     "semantic_hash": ""
   },
   "ai-cartoon-studio/docs/USER_GUIDE_EN.md": {
-    "mtime": 1796497894.0079725,
-    "seen": 1796497923.1026936,
-    "ast_hash": "0be52c9077acec2737d5bf3bbbce8cce",
+    "mtime": 1796498144.9839017,
+    "seen": 1796498155.709801,
+    "ast_hash": "3670ec13130588120e20be0fd014e603",
     "semantic_hash": ""
   },
   "ai-cartoon-studio/docs/YOUTUBE.md": {
@@ -1377,12 +1167,6 @@
     "mtime": 1796497024.984648,
     "seen": 1796497096.1326182,
     "ast_hash": "e175e436acacf76c814d83532d0b662c",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/README.md": {
-    "mtime": 1796497024.9849417,
-    "seen": 1796497096.132619,
-    "ast_hash": "a9e68b8a91ea16e4c7df6db831478f8c",
     "semantic_hash": ""
   },
   "samkidz/v/sk.html": {
@@ -1737,66 +1521,6 @@
     "mtime": 1796497024.984648,
     "seen": 1796497096.1326659,
     "ast_hash": "978c1bee49d7ad5fc1a4d81099b13e18",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/assets/ref_group.png": {
-    "mtime": 1796497024.991576,
-    "seen": 1796497096.1326666,
-    "ast_hash": "57ccc152a346a9f1bfcd2196eb423079",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/assets/ref_loli_alt.jpg": {
-    "mtime": 1796497024.991576,
-    "seen": 1796497096.1326673,
-    "ast_hash": "19ba86c8fb7681cef459172ac2388d8d",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/assets/ref_poster.png": {
-    "mtime": 1796497025.003576,
-    "seen": 1796497096.132668,
-    "ast_hash": "01a16d6b7ec09434772545d1624feb3a",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/out/contact_sheet.jpg": {
-    "mtime": 1796497025.0079663,
-    "seen": 1796497096.1326687,
-    "ast_hash": "e4fb401a37abc8fdadf3f950c96e9e8c",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/out/preview.gif": {
-    "mtime": 1796497025.211576,
-    "seen": 1796497096.1326694,
-    "ast_hash": "7ffe0daabe8730e172626621eae98b46",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/public/characters/birro.png": {
-    "mtime": 1796497025.331576,
-    "seen": 1796497096.1326704,
-    "ast_hash": "4f9e5745a477e9c341307aa5926ec476",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/public/characters/bony.png": {
-    "mtime": 1796497025.3363142,
-    "seen": 1796497096.132671,
-    "ast_hash": "a25653902ad41e3e83296cf530a35d66",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/public/characters/loli.png": {
-    "mtime": 1796497025.3363142,
-    "seen": 1796497096.132672,
-    "ast_hash": "9cd623662e6aca7e3fc937228548ae1d",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/public/characters/safsoof.png": {
-    "mtime": 1796497025.3363142,
-    "seen": 1796497096.1326728,
-    "ast_hash": "90f78d3633aada6c6dbae6cbca2e7d1a",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/public/characters/sarah.png": {
-    "mtime": 1796497025.3363142,
-    "seen": 1796497096.1326735,
-    "ast_hash": "52e27c5bdcf40733c7ae22422cee2168",
     "semantic_hash": ""
   },
   "web/favicon.png": {
@@ -2279,96 +2003,6 @@
     "ast_hash": "f848e0ceda7aa944e4156602f4c1d47f",
     "semantic_hash": ""
   },
-  "loli_kids_launch/remotion/out/loli_kids_launch_60s.mp4": {
-    "mtime": 1796497025.175576,
-    "seen": 1796497096.1327379,
-    "ast_hash": "3f519277208e6fd107140466eb942adf",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/public/audio/music.wav": {
-    "mtime": 1796497025.271576,
-    "seen": 1796497096.1327386,
-    "ast_hash": "bbd78b1e8759ae30917ac2ecea702ba9",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/public/audio/sfx.wav": {
-    "mtime": 1796497025.307576,
-    "seen": 1796497096.1327393,
-    "ast_hash": "4d83fa7e07b5a90851e52cee1ed9afd7",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/public/audio/voice_msa_piper/s1_l1.wav": {
-    "mtime": 1796497025.307576,
-    "seen": 1796497096.13274,
-    "ast_hash": "a2bcaf5b6630f459599b15ec8fe03620",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/public/audio/voice_msa_piper/s1_l2.wav": {
-    "mtime": 1796497025.3123252,
-    "seen": 1796497096.132741,
-    "ast_hash": "e4d7e9d77efc3d214891da0687d85bee",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/public/audio/voice_msa_piper/s2_l1.wav": {
-    "mtime": 1796497025.3123252,
-    "seen": 1796497096.1327417,
-    "ast_hash": "0ff4fdba54272f8c8572eb599e35ae8b",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/public/audio/voice_msa_piper/s2_l2.wav": {
-    "mtime": 1796497025.3123252,
-    "seen": 1796497096.1327422,
-    "ast_hash": "9591bf0edbb32bf335d0935e78b56391",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/public/audio/voice_msa_piper/s3_l1.wav": {
-    "mtime": 1796497025.315576,
-    "seen": 1796497096.132743,
-    "ast_hash": "dca462a740061ebf33a941e5a08553d8",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/public/audio/voice_msa_piper/s3_l2.wav": {
-    "mtime": 1796497025.315576,
-    "seen": 1796497096.1327436,
-    "ast_hash": "eeba007580a8a5950160787bdceb4338",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/public/audio/voice_msa_piper/s4_l1.wav": {
-    "mtime": 1796497025.319576,
-    "seen": 1796497096.1327446,
-    "ast_hash": "44b4bde115befba57ff5912b37e2ba8f",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/public/audio/voice_msa_piper/s4_l2.wav": {
-    "mtime": 1796497025.319576,
-    "seen": 1796497096.132745,
-    "ast_hash": "776f9c8cf9a892ab2db3551e19ea9521",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/public/audio/voice_msa_piper/s5_l1.wav": {
-    "mtime": 1796497025.323576,
-    "seen": 1796497096.1327457,
-    "ast_hash": "705e0c8322c33cbf3f3b980c9ba3937b",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/public/audio/voice_msa_piper/s5_l2.wav": {
-    "mtime": 1796497025.331576,
-    "seen": 1796497096.1327465,
-    "ast_hash": "b56b42ec796b9ae442786dcc22985105",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/public/audio/voice_msa_piper/s6_l1.wav": {
-    "mtime": 1796497025.331576,
-    "seen": 1796497096.1327472,
-    "ast_hash": "49936db028ed45dad8031c1b742a58a1",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/public/audio/voice_msa_piper/s6_l2.wav": {
-    "mtime": 1796497025.331576,
-    "seen": 1796497096.1327481,
-    "ast_hash": "ca07135e6635648ce33bb82fb0d22e89",
-    "semantic_hash": ""
-  },
   "samkidz/samkidz-guess.mp4": {
     "mtime": 1796497025.339688,
     "seen": 1796497096.1327486,
@@ -2687,16 +2321,34 @@
     "ast_hash": "40b4fa2bd5ec0a912db5dcce94848508",
     "semantic_hash": ""
   },
+  "samkidz/characters/birro.png": {
+    "mtime": 1796497025.331576,
+    "seen": 1796498059.786796,
+    "ast_hash": "4f9e5745a477e9c341307aa5926ec476",
+    "semantic_hash": ""
+  },
+  "samkidz/characters/bony.png": {
+    "mtime": 1796497025.3363142,
+    "seen": 1796498059.786798,
+    "ast_hash": "a25653902ad41e3e83296cf530a35d66",
+    "semantic_hash": ""
+  },
+  "samkidz/characters/safsoof.png": {
+    "mtime": 1796497025.3363142,
+    "seen": 1796498059.7867997,
+    "ast_hash": "90f78d3633aada6c6dbae6cbca2e7d1a",
+    "semantic_hash": ""
+  },
+  "samkidz/characters/sarah.png": {
+    "mtime": 1796497025.3363142,
+    "seen": 1796498059.7868006,
+    "ast_hash": "52e27c5bdcf40733c7ae22422cee2168",
+    "semantic_hash": ""
+  },
   "ai-cartoon-studio/frontend/package-lock.json": {
     "mtime": 1796497024.981252,
     "seen": 1796497096.132788,
     "ast_hash": "00bc3394892b1dd648f164bad7e7a629",
-    "semantic_hash": ""
-  },
-  "loli_kids_launch/remotion/package-lock.json": {
-    "mtime": 1796497025.211576,
-    "seen": 1796497096.1327887,
-    "ast_hash": "433c28f9c529b50c371c7bb4e9342367",
     "semantic_hash": ""
   },
   "yellowblue/shotcraft-gsw/package-lock.json": {
