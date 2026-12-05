@@ -22,8 +22,71 @@ def _is_lead(name) -> bool:
 def with_lead(p: dict) -> dict:
     """Return params whose character list starts with the lead (Sami), without duplicates."""
     lead = LEAD["ar" if p.get("language", "ar") == "ar" else "en"]
-    rest = [c for c in p.get("characters", []) if c and not _is_lead(c)]
-    return {**p, "characters": [lead] + list(dict.fromkeys(rest))}
+    rest = {}
+    for c in p.get("characters", []):
+        if c and not _is_lead(c):
+            rest.setdefault(_key(c), c)  # one entry per character, whatever language it was typed in
+    return {**p, "characters": [lead] + list(rest.values())}
+
+
+# SAM KIDZ series bible: default look of each cast member, used when the user's character record has no description.
+SERIES_CAST = [
+    {"en": "Sami", "ar": "سامي", "description": "cheerful Omani boy about 8, warm brown eyes, gentle confident smile, light-tan skin, "
+     "deep maroon wrapped Omani turban (massar), white dishdasha with tassel (furakha) and small silver brooch, silver belt"},
+    {"en": "Sarah", "ar": "سارة", "description": "girl about 6, big brown eyes, brown ponytail with pink tie, pink hoodie with heart, purple pants, purple backpack"},
+    {"en": "Birro", "ar": "بيرو", "description": "round brown bear cub, blue cap with yellow emblem, blue backpack straps; deep, slow, gentle voice"},
+    {"en": "Bony", "ar": "بوني", "description": "fluffy white rabbit, pink inner ears, big blue eyes, blue backpack with yellow badge"},
+    {"en": "Safsoof", "ar": "صفصوف", "description": "tiny yellow chick, orange beak and feet, small blue scarf"},
+    {"en": "Grandma", "ar": "الجدة", "description": "kind elderly Omani woman, colorful lihaf headscarf, long embroidered dress"},
+]
+
+
+def _key(name: str) -> str:
+    """Canonical lowercase key for a cast name, so 'سامي', 'Sami' and 'sami' are the same character."""
+    n = (name or "").strip().lower()
+    for c in SERIES_CAST:
+        if n in (c["en"].lower(), c["ar"]):
+            return c["en"].lower()
+    return n
+
+
+def resolve_cast(names: list, records: list[dict]) -> list[dict]:
+    """Attach each named character's look and voice. records: the user's characters as dicts with name, profile, voice, id.
+    The user's own record wins; the series bible fills in a missing description."""
+    by_key = {}
+    for r in records:
+        by_key.setdefault(_key(r.get("name", "")), r)
+    bible = {c["en"].lower(): c for c in SERIES_CAST}
+    cast = []
+    for name in names:
+        k = _key(name)
+        r, b = by_key.get(k), bible.get(k)
+        cast.append({"name": name, "character_id": r.get("id") if r else None,
+                     "description": (r or {}).get("profile") or (b or {}).get("description", ""),
+                     "voice": (r or {}).get("voice") or {}})
+    return cast
+
+
+def _cast_lines(cast: list[dict]) -> str:
+    out = []
+    for c in cast:
+        v = c.get("voice") or {}
+        voice = f"; voice: {v.get('voice')} ({v.get('engine')})" if v.get("voice") else ""
+        out.append(f"- {c['name']}: {c.get('description') or 'no description'}{voice}")
+    return "\n".join(out)
+
+
+def _attach_cast(story: dict, cast: list[dict]) -> dict:
+    """Give every scene the looks of its characters and every dialogue line its speaker's voice."""
+    by_key = {_key(c["name"]): c for c in cast}
+    for s in story["scenes"]:
+        s["character_profiles"] = {n: by_key[_key(n)]["description"] for n in s.get("characters", []) if _key(n) in by_key and by_key[_key(n)]["description"]}
+        for d in s.get("dialogue", []):
+            c = by_key.get(_key(d.get("character", ""))) if isinstance(d, dict) else None
+            if c:
+                d["voice"], d["character_id"] = c["voice"], c["character_id"]
+    story["cast"] = cast
+    return story
 
 
 def _pick_beats(n: int):
@@ -55,6 +118,7 @@ def llm_story(p: dict) -> dict:
     prompt = (f"Write a cartoon episode script in {lang}.\nIdea: {p.get('idea')}\nAge group: {p.get('age_group', '4-7')}\nGenre: {p.get('genre', 'adventure')}\n"
               f"Duration: {p.get('duration_minutes', 3)} minutes\nNumber of scenes: {p.get('scenes', 6)}\nCharacters: {chars}\n"
               f"Lead character: {p['characters'][0]} is the main hero of the series: he drives the story and appears in every scene.\n"
+              f"Character looks and voices (keep them exactly, write lines that fit each voice):\n{_cast_lines(p.get('cast') or [])}\n"
               f"Comedy level (0-5): {p.get('comedy', 2)}\nEducational level (0-5): {p.get('education', 3)}\nMoral/value: {p.get('moral', '')}\n\n"
               'Return JSON: {"title": str, "synopsis": str, "moral": str, "scenes": [{"title": str, "duration": seconds(number), '
               '"characters": [str], "description": str (setting and visuals), "action": str (movement and facial expressions), '
@@ -75,9 +139,9 @@ def llm_story(p: dict) -> dict:
 
 def generate(p: dict) -> dict:
     p = with_lead(p)
-    if p.get("engine") in ("ollama", "gateway"):
-        return llm_story(p)
-    return template_story(p)
+    p.setdefault("cast", resolve_cast(p["characters"], p.pop("records", [])))
+    story = llm_story(p) if p.get("engine") in ("ollama", "gateway") else template_story(p)
+    return _attach_cast(story, p["cast"])
 
 
 def youtube_meta(p: dict, chapters: list[tuple[str, str]]) -> dict:

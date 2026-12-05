@@ -287,3 +287,32 @@ def test_llm_story_forces_sami(monkeypatch):
     s = story.generate({"idea": "x", "engine": "ollama", "language": "en", "characters": ["Bony"]})
     assert "Lead character: Sami" in seen["prompt"]
     assert [sc["characters"] for sc in s["scenes"]] == [["Sami", "Bony"], ["Sami"]]
+
+
+def test_story_uses_character_looks_and_voices(monkeypatch):
+    from app.services import story
+    recs = [{"id": 7, "name": "Bony", "profile": "character Bony, white rabbit in a red scarf", "voice": {"engine": "piper", "voice": "ar_bony"}}]
+    cast = story.resolve_cast(["سامي", "بوني", "Zed"], recs)
+    assert cast[0]["description"].startswith("cheerful Omani boy") and cast[0]["voice"] == {}  # bible fallback for Sami
+    assert cast[1] == {"name": "بوني", "character_id": 7, "description": "character Bony, white rabbit in a red scarf",
+                       "voice": {"engine": "piper", "voice": "ar_bony"}}  # the user's own record wins, matched across languages
+    assert cast[2]["description"] == "" and cast[2]["character_id"] is None
+    assert story.with_lead({"characters": ["Bony", "بوني"]})["characters"] == ["سامي", "Bony"]
+    seen = {}
+    monkeypatch.setattr(story.llm, "generate", lambda engine, prompt, system, as_json=True: seen.setdefault("prompt", prompt))
+    monkeypatch.setattr(story.llm, "parse_json", lambda _: {"title": "t", "scenes": [
+        {"characters": ["Bony"], "dialogue": [{"character": "Bony", "line": "hi"}, {"character": "Sami", "line": "yo"}]}]})
+    s = story.generate({"idea": "x", "engine": "ollama", "language": "en", "characters": ["Bony"], "records": recs})
+    assert "white rabbit in a red scarf; voice: ar_bony (piper)" in seen["prompt"] and "maroon wrapped Omani turban" in seen["prompt"]
+    sc = s["scenes"][0]
+    assert sc["dialogue"][0]["voice"] == {"engine": "piper", "voice": "ar_bony"} and sc["dialogue"][0]["character_id"] == 7
+    assert set(sc["character_profiles"]) == {"Sami", "Bony"} and [c["name"] for c in s["cast"]] == ["Sami", "Bony"]
+
+
+def test_story_job_reads_user_characters(client, user):
+    h = user[0]
+    client.post("/api/characters", headers=h, json={"name": "Sarah", "description": "girl in a pink hoodie", "voice": {"engine": "espeak", "voice": "ar"}})
+    j = wait_job(client, h, client.post("/api/jobs", headers=h, json={"kind": "story.generate", "params": {"idea": "x", "scenes": 2, "language": "ar", "characters": ["سارة"]}}).json()["id"])
+    cast = {c["name"]: c for c in j["result"]["story"]["cast"]}
+    assert "girl in a pink hoodie" in cast["سارة"]["description"] and cast["سارة"]["voice"]["voice"] == "ar"
+    assert "Omani" in cast["سامي"]["description"]
