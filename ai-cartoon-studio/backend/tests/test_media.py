@@ -206,6 +206,7 @@ def test_story_template_and_engine_labels(client, user):
     j = wait_job(client, h, client.post("/api/jobs", headers=h, json={"kind": "story.generate", "params": {"idea": "بوني تتعلم ترتيب غرفتها", "scenes": 6, "duration_minutes": 3, "language": "ar", "characters": ["بوني", "بوني"]}}).json()["id"])
     s = j["result"]["story"]
     assert s["engine"] == "template" and len(s["scenes"]) == 6 and abs(sum(x["duration"] for x in s["scenes"]) - 180) < 1 and "notice" in s
+    assert all(x["characters"][0] == "سامي" and x["characters"].count("سامي") == 1 for x in s["scenes"])  # Sami leads every scene
     ol = wait_job(client, h, client.post("/api/jobs", headers=h, json={"kind": "story.generate", "params": {"idea": "x", "engine": "ollama"}}).json()["id"])
     assert ol["status"] == "failed" and "Ollama" in ol["error"]
 
@@ -268,3 +269,21 @@ def test_openai_compatible_gateway_engine(client, user):
     finally:
         settings.llm_url, settings.llm_key = old
         srv.should_exit = True
+
+
+def test_story_always_has_sami():
+    from app.services import story
+    assert story.with_lead({"language": "en", "characters": ["Bony", "sami", "Bony"]})["characters"] == ["Sami", "Bony"]
+    assert story.with_lead({"language": "ar"})["characters"] == ["سامي"]
+    s = story.generate({"idea": "x", "scenes": 3, "language": "ar", "characters": []})
+    assert all(sc["characters"][0] == "سامي" for sc in s["scenes"])
+
+
+def test_llm_story_forces_sami(monkeypatch):
+    from app.services import story
+    seen = {}
+    monkeypatch.setattr(story.llm, "generate", lambda engine, prompt, system, as_json=True: seen.setdefault("prompt", prompt))
+    monkeypatch.setattr(story.llm, "parse_json", lambda _: {"title": "t", "scenes": [{"characters": ["Bony", "sami"], "dialogue": []}, {"dialogue": []}]})
+    s = story.generate({"idea": "x", "engine": "ollama", "language": "en", "characters": ["Bony"]})
+    assert "Lead character: Sami" in seen["prompt"]
+    assert [sc["characters"] for sc in s["scenes"]] == [["Sami", "Bony"], ["Sami"]]
