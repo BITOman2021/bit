@@ -120,6 +120,31 @@ const VID={
   bear(540,1560,1.15,t,{look:look,open:t>4.2?.7:0});
   g.save();const q=bo(seg(t,.8,1.6));g.translate(540,560);g.scale(q,q);txt('؟  ؟  ؟',0,0,160,'#fff','Reem');g.restore();
   const e=oc(seg(t,5.3,6));g.globalAlpha=e;g.fillStyle='rgba(10,82,200,.9)';g.fillRect(0,650,1080,200);txt('اكتشف السر على قناة Sam Kidz',540,750,66,'#fff','Reem');g.globalAlpha=1}},
+ hygiene:{DUR:8,draw(t){
+  const bg=g.createLinearGradient(0,0,0,1920);bg.addColorStop(0,'#c9f3ff');bg.addColorStop(.72,'#effcff');bg.addColorStop(1,'#b8e6f4');g.fillStyle=bg;g.fillRect(0,0,1080,1920);
+  for(let y=0;y<1050;y+=180){g.strokeStyle='rgba(10,82,200,.08)';g.lineWidth=4;g.beginPath();g.moveTo(0,y);g.lineTo(1080,y);g.stroke()}
+  const heading=1-seg(t,5.8,6.4);g.globalAlpha=heading;txt('يدان نظيفتان',540,210,126,'#0a52c8','Reem','#fff',16);g.globalAlpha=1;
+  boy(280,1390,.78,t,{wave:t>5.3});
+  // Washbasin and tap
+  g.fillStyle='#fff';rr(590,1310,430,85,28);g.fill();g.fillStyle='#b8dbe8';rr(620,1370,370,190,48);g.fill();
+  g.fillStyle='#7eafc4';rr(785,1170,36,145,16);g.fill();rr(785,1160,130,34,16);g.fill();
+  rr(895,1168,28,56,10);g.fill();
+  // Soap dispenser
+  g.fillStyle='#ffcf55';rr(625,1160,92,135,22);g.fill();g.fillStyle='#fff';rr(647,1138,48,26,8);g.fill();
+  txt('صابون',671,1235,26,'#7a4a24','Reem');
+  // Sami's hands, soap bubbles, and rinse water
+  const rub=Math.sin(t*13)*14,foam=1-seg(t,3.45,4.15),rinse=seg(t,3.45,4.1);
+  g.fillStyle='#e2a46c';g.beginPath();g.ellipse(760+rub,1290,68,38,-.12,0,6.2832);g.fill();
+  g.beginPath();g.ellipse(850-rub,1275,68,38,.12,0,6.2832);g.fill();
+  if(foam>.02){g.globalAlpha=foam;for(let i=0;i<9;i++){const a=i*2.399+t*1.8,x=805+Math.cos(a)*(54+(i%3)*18),y=1255+Math.sin(a)*(34+(i%2)*12);circ(x,y,10+(i%3)*4,'rgba(255,255,255,.95)')}g.globalAlpha=1}
+  if(rinse>.02){g.strokeStyle=`rgba(55,173,239,${.35+.55*rinse})`;g.lineWidth=14;g.lineCap='round';for(let i=0;i<3;i++){g.beginPath();g.moveTo(904+(i-1)*16,1215);g.lineTo(904+(i-1)*16,1270+18*Math.sin(t*9+i));g.stroke()}}
+  if(t>1.6&&t<4.4){for(let i=0;i<5;i++){const x=690+((i*83+t*60)%310),y=1180+Math.sin(t*4+i)*26;circ(x,y,7+(i%3)*3,'rgba(255,255,255,.8)')}}
+  if(t<1.6)txt('قبل الأكل وبعد اللعب…',540,430,66,'#fff','Reem','#0a52c8',14);
+  else if(t<3.5)txt('نستخدم الصابون ونفرك اليدين.',540,430,60,'#fff','Reem','#0a52c8',14);
+  else if(t<5.8)txt('ثم نشطفهما بالماء!',540,430,68,'#fff','Reem','#0a52c8',14);
+  const e=oc(seg(t,5.8,6.6));
+  if(e>0){g.globalAlpha=e;g.fillStyle='rgba(10,82,200,.93)';g.fillRect(0,610,1080,760);txt('يدان نظيفتان، يوم سعيد!',540,790,72,'#fff','Reem');txt('سام كيدز · نتعلم بالمرح',540,940,54,'#ffe36e','Reem');sub(t,e,.9,1190);g.globalAlpha=1}
+ }},
 };
 let P=null,pr=false;
 function prep(){ // particle title for 'snowtext'
