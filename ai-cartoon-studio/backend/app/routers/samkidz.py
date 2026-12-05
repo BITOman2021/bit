@@ -13,7 +13,8 @@ from .characters import cdict
 from .projects import pdict
 
 router = APIRouter(prefix="/api/samkidz", tags=["samkidz"])
-REFERENCE_NAMES = ["Sami", "Sarah", "Birro", "Bony", "Safsoof"]
+LEAD_CHARACTER = "Sami"  # series hero: the main character of every episode, always
+REFERENCE_NAMES = [LEAD_CHARACTER, "Sarah", "Birro", "Bony", "Safsoof"]
 STATUSES = ["idea", "script", "production", "review", "published", "archived"]
 
 
@@ -24,6 +25,8 @@ def workspace(db: Session, user: User) -> Project:
                     data={"series_bible": "", "reference_names": REFERENCE_NAMES})
         db.add(w)
         db.flush()
+    if (w.data or {}).get("lead_character") != LEAD_CHARACTER:
+        w.data = {**(w.data or {}), "lead_character": LEAD_CHARACTER}
     return w
 
 
@@ -35,7 +38,8 @@ def overview(user: User = Depends(current_user), db: Session = Depends(get_db)):
     have = {c.name.lower() for c in chars}
     db.commit()
     return {"workspace": pdict(w, True), "characters": [cdict(c) for c in chars], "episodes": [pdict(e) for e in eps],
-            "missing_references": [n for n in REFERENCE_NAMES if n.lower() not in have], "statuses": STATUSES}
+            "missing_references": [n for n in REFERENCE_NAMES if n.lower() not in have], "statuses": STATUSES,
+            "lead_character": LEAD_CHARACTER}
 
 
 @router.put("/bible")
@@ -76,7 +80,7 @@ def new_episode(body: Episode, user: User = Depends(current_user), db: Session =
     w = workspace(db, user)
     n = body.number or (len(db.scalars(select(Project.id).where(Project.owner_id == user.id, Project.kind == "samkidz_episode")).all()) + 1)
     p = Project(owner_id=user.id, parent_id=w.id, kind="samkidz_episode", name=body.name, description=body.description, lang="ar", status="idea",
-                data={"number": n, "script": {}, "timeline": {"scenes": []}, "export": {"aspect": "16:9", "resolution": 1080, "fps": 24, "subtitles": "primary"}})
+                data={"number": n, "lead_character": LEAD_CHARACTER, "script": {}, "timeline": {"scenes": []}, "export": {"aspect": "16:9", "resolution": 1080, "fps": 24, "subtitles": "primary"}})
     db.add(p)
     log_activity(db, user.id, "samkidz_episode_created", body.name)
     db.commit()

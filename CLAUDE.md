@@ -6,6 +6,9 @@
 - Do not guess APIs, versions, flags, commit SHAs, or package names. Verify by reading code or docs before asserting.
 - Reply in Arabic by default; keep code, commands and technical terms in English.
 
+## SAM KIDZ
+- Sami (سامي) is always the lead/main character of the series and of every episode. Supporting cast: Sarah, Birro, Bony, Safsoof. Loli Kids is retired; do not use it.
+
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
