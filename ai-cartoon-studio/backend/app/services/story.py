@@ -10,6 +10,22 @@ SYSTEM = ("You are a children's cartoon screenwriter. Reply with a single JSON o
           "kind, and free of violence or frightening material. Never imitate real people.")
 
 
+# SAM KIDZ: Sami is the lead of the series, so every generated story features him in every scene.
+LEAD = {"ar": "سامي", "en": "Sami"}
+_LEAD_ALIASES = {"سامي", "sami"}
+
+
+def _is_lead(name) -> bool:
+    return isinstance(name, str) and name.strip().lower() in _LEAD_ALIASES
+
+
+def with_lead(p: dict) -> dict:
+    """Return params whose character list starts with the lead (Sami), without duplicates."""
+    lead = LEAD["ar" if p.get("language", "ar") == "ar" else "en"]
+    rest = [c for c in p.get("characters", []) if c and not _is_lead(c)]
+    return {**p, "characters": [lead] + list(dict.fromkeys(rest))}
+
+
 def _pick_beats(n: int):
     if n >= len(BEATS):
         return BEATS + [BEATS[3]] * (n - len(BEATS))
@@ -35,9 +51,10 @@ def template_story(p: dict) -> dict:
 
 def llm_story(p: dict) -> dict:
     lang = "Arabic (Modern Standard, simple, child friendly)" if p.get("language", "ar") == "ar" else "English"
-    chars = ", ".join(c for c in p.get("characters", []) if c) or "invent 2-3 characters"
+    chars = ", ".join(c for c in p.get("characters", []) if c) or "Sami"
     prompt = (f"Write a cartoon episode script in {lang}.\nIdea: {p.get('idea')}\nAge group: {p.get('age_group', '4-7')}\nGenre: {p.get('genre', 'adventure')}\n"
               f"Duration: {p.get('duration_minutes', 3)} minutes\nNumber of scenes: {p.get('scenes', 6)}\nCharacters: {chars}\n"
+              f"Lead character: {p['characters'][0]} is the main hero of the series: he drives the story and appears in every scene.\n"
               f"Comedy level (0-5): {p.get('comedy', 2)}\nEducational level (0-5): {p.get('education', 3)}\nMoral/value: {p.get('moral', '')}\n\n"
               'Return JSON: {"title": str, "synopsis": str, "moral": str, "scenes": [{"title": str, "duration": seconds(number), '
               '"characters": [str], "description": str (setting and visuals), "action": str (movement and facial expressions), '
@@ -45,8 +62,11 @@ def llm_story(p: dict) -> dict:
     data = llm.parse_json(llm.generate(p.get("engine"), prompt, SYSTEM, as_json=True))
     if not isinstance(data.get("scenes"), list) or not data["scenes"]:
         raise EngineUnavailable("LLM returned no scenes")
+    lead = p["characters"][0]
     for s in data["scenes"]:
         s.setdefault("dialogue", [])
+        cs = s.get("characters") if isinstance(s.get("characters"), list) else []
+        s["characters"] = [lead] + [c for c in cs if not _is_lead(c)]
         s["duration"] = float(s.get("duration") or 8)
         s["subtitle"] = " ".join(d.get("line", "") for d in s["dialogue"] if isinstance(d, dict))
     data.update({"language": p.get("language", "ar"), "engine": p.get("engine")})
@@ -54,6 +74,7 @@ def llm_story(p: dict) -> dict:
 
 
 def generate(p: dict) -> dict:
+    p = with_lead(p)
     if p.get("engine") in ("ollama", "gateway"):
         return llm_story(p)
     return template_story(p)
