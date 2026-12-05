@@ -66,7 +66,7 @@ def test_image_generation_and_character_sheet_through_comfy_adapter(client, user
     h = user[0]
     eng = {e["id"]: e for e in client.get("/api/engines", headers=h).json()["engines"]}
     assert eng["comfyui-sdxl"]["available"]
-    c = client.post("/api/characters", headers=h, json={"name": "Bonnie", "description": "brown bunny", "outfit": "yellow dress", "colors": "brown, yellow"}).json()
+    c = client.post("/api/characters", headers=h, json={"name": "Bony", "description": "brown bunny", "outfit": "yellow dress", "colors": "brown, yellow"}).json()
     j = client.post("/api/jobs", headers=h, json={"kind": "image.generate", "params": {"prompt": "in a garden", "character_ids": [c["id"]], "style": "cartoon_3d",
                                                                                     "aspect": "16:9", "quality": "draft", "lighting": "sunny", "count": 2}}).json()
     done = wait_job(client, h, j["id"])
@@ -103,7 +103,7 @@ def test_tts_espeak_arabic(client, user):
         pytest.skip("espeak-ng not installed")
     r = client.post("/api/voices/preview", headers=h, json={"engine": "espeak", "voice": ar[0]["id"], "text": "مرحبا يا أصدقائي", "emotion": "happy"})
     assert r.status_code == 200 and r.content[:4] == b"RIFF"
-    j = client.post("/api/jobs", headers=h, json={"kind": "tts.synthesize", "params": {"engine": "espeak", "voice": ar[0]["id"], "text": "مرحبا يا أصدقائي، هيا نلعب", "name": "bonnie"}}).json()
+    j = client.post("/api/jobs", headers=h, json={"kind": "tts.synthesize", "params": {"engine": "espeak", "voice": ar[0]["id"], "text": "مرحبا يا أصدقائي، هيا نلعب", "name": "bony"}}).json()
     d = wait_job(client, h, j["id"])
     assert d["status"] == "done", d["error"]
     assert d["assets"][0]["meta"]["duration"] > 0.5
@@ -213,15 +213,15 @@ def test_story_template_and_engine_labels(client, user):
 def test_samkidz_workspace(client, user):
     h = user[0]
     ov = client.get("/api/samkidz", headers=h).json()
-    assert ov["missing_references"] == ["Bonnie", "Bro", "Safsoof", "Sara"]
+    assert ov["missing_references"] == ["Sami", "Sarah", "Birro", "Bony", "Safsoof"]
     raw = png_bytes((250, 200, 50), (300, 300))
-    r = client.post("/api/samkidz/characters/import", headers=h, data={"name": "Bonnie", "description": "reference"}, files={"file": ("bonnie.png", raw)})
+    r = client.post("/api/samkidz/characters/import", headers=h, data={"name": "Bony", "description": "reference"}, files={"file": ("bony.png", raw)})
     assert r.status_code == 200 and r.json()["reference_locked"]
     # the reference image is stored byte-for-byte (not redesigned / re-encoded)
     stored = client.get(f"/api/assets/{r.json()['reference_asset_id']}/file", headers=h).content
     assert stored == raw
-    assert client.post("/api/samkidz/characters/import", headers=h, data={"name": "Bonnie"}, files={"file": ("l.png", raw)}).status_code == 409
-    assert "Bonnie" not in client.get("/api/samkidz", headers=h).json()["missing_references"]
+    assert client.post("/api/samkidz/characters/import", headers=h, data={"name": "Bony"}, files={"file": ("l.png", raw)}).status_code == 409
+    assert "Bony" not in client.get("/api/samkidz", headers=h).json()["missing_references"]
     ep = client.post("/api/samkidz/episodes", headers=h, json={"name": "الحلقة 1"}).json()
     assert ep["kind"] == "samkidz_episode" and ep["data"]["number"] == 1
     assert client.patch(f"/api/samkidz/episodes/{ep['id']}/status", headers=h, json={"status": "production"}).json()["status"] == "production"

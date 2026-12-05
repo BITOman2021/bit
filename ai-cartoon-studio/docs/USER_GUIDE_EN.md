@@ -7,5 +7,5 @@
 6. **Voice**: choose a voice, preview, approve & save; assign a voice to each character. No cloning of real people.
 7. **Editor**: per scene choose image/video, dialogue audio, motion, speed, fade, subtitles (two languages), text overlays; add music; *Preview this scene*; *Render video* (16:9, 9:16, 1:1; 720p/1080p). A scene is automatically at least as long as its dialogue.
 8. **YouTube**: metadata, thumbnail, download the package, upload manually.
-9. **SAM KIDZ**: import reference images for Bonnie, Bro, Safsoof, Sara (stored unchanged, locked), create episodes and track status.
+9. **SAM KIDZ**: import reference images for Sami, Sarah, Birro, Bony, Safsoof (stored unchanged, locked), create episodes and track status.
 Failures are shown in red with the reason (for example "ComfyUI not reachable"); nothing is faked.

@@ -69,3 +69,6 @@ graphify-out/.graphify_semantic*.json
 graphify-out/.graphify_extract.json
 graphify-out/.graphify_analysis.json
 graphify-out/.graphify_partial.txt
+
+# SAM KIDZ render.js preview stills
+samkidz/v/preview/
