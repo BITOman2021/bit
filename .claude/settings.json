@@ -1,22 +1,70 @@
 {
-  "extraKnownMarketplaces": {
-    "claude-for-legal": {
-      "source": {
-        "source": "github",
-        "repo": "anthropics/claude-for-legal"
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
+  },
+  "model": "sonnet",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v graphify >/dev/null 2>&1 || exit 0; graphify hook-guard search",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v graphify >/dev/null 2>&1 || exit 0; graphify hook-guard read",
+            "timeout": 10
+          }
+        ]
       }
-    }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v graphify >/dev/null 2>&1 || exit 0; graphify hook-guard compact",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
   },
   "enabledPlugins": {
     "commercial-legal@claude-for-legal": true,
     "litigation-legal@claude-for-legal": true,
     "corporate-legal@claude-for-legal": true,
     "employment-legal@claude-for-legal": true,
-    "ip-legal@claude-for-legal": true
+    "ip-legal@claude-for-legal": true,
+    "engineering-skills@claude-code-skills": true,
+    "karpathy-coder@claude-code-skills": true,
+    "pm-skills@claude-code-skills": true,
+    "finance-skills@claude-code-skills": true,
+    "video-studio@claude-code-skills": true,
+    "marketing-skills@claude-code-skills": true
   },
-  "model": "sonnet",
-  "advisorModel": "opus",
-  "env": {
-    "CLAUDE_CODE_SUBAGENT_MODEL": "haiku"
-  }
+  "extraKnownMarketplaces": {
+    "claude-for-legal": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-for-legal"
+      }
+    },
+    "claude-code-skills": {
+      "source": {
+        "source": "github",
+        "repo": "alirezarezvani/claude-skills"
+      }
+    }
+  },
+  "advisorModel": "opus"
 }
