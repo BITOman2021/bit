@@ -48,7 +48,9 @@
     "engineering-skills@claude-code-skills": true,
     "karpathy-coder@claude-code-skills": true,
     "pm-skills@claude-code-skills": true,
-    "finance-skills@claude-code-skills": true
+    "finance-skills@claude-code-skills": true,
+    "video-studio@claude-code-skills": true,
+    "marketing-skills@claude-code-skills": true
   },
   "extraKnownMarketplaces": {
     "claude-for-legal": {
