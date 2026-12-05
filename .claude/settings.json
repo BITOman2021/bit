@@ -12,6 +12,7 @@
     "litigation-legal@claude-for-legal": true,
     "corporate-legal@claude-for-legal": true,
     "employment-legal@claude-for-legal": true,
-    "ip-legal@claude-for-legal": true
+    "ip-legal@claude-for-legal": true,
+    "legal-builder-hub@claude-for-legal": true
   }
 }
