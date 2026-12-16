@@ -19,7 +19,7 @@ Cloud sessions: Supabase images from `pkg-containers.githubusercontent.com` are 
 | SUPABASE_SERVICE_ROLE_KEY | same page, server-only secret |
 | ENCRYPTION_KEY | `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` (AES-256-GCM, 64 hex) |
 | META_APP_SECRET | Meta for Developers → App → Basic (webhook HMAC); comma-list for several apps |
-Recommended: NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_APP_LOCALE (en/ko/pt/es — no Arabic catalogue upstream; add `messages/ar.json` + RTL to localise). Optional: META_APP_ID (image-header templates), AUTOMATION_CRON_SECRET (Wait steps), META_API_VERSION, WHATSAPP_TEMPLATES_DRY_RUN=true for dev.
+Recommended: NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_APP_LOCALE (en/ko/pt/es upstream; `ar` added by `patches/arabic-rtl.patch` — see "Arabic UI (RTL)" below). Optional: META_APP_ID (image-header templates), AUTOMATION_CRON_SECRET (Wait steps), META_API_VERSION, WHATSAPP_TEMPLATES_DRY_RUN=true for dev.
 Migrations on hosted Supabase: `npx supabase link --project-ref <ref> && npx supabase db push`.
 
 ## 3. Deploy
@@ -37,3 +37,18 @@ Never commit API keys; never enable broadcasts without the user's explicit appro
 
 ## 5. Go-live checklist (WhatsApp)
 Meta Business verified → WABA + phone number → permanent System User token → in wacrm Settings → WhatsApp: Phone Number ID, WABA ID, token → set webhook URL `https://<domain>/api/whatsapp/webhook` + verify token in Meta App → subscribe `messages` field → submit templates (Marketing/Utility) for approval. Troubleshooting: upstream `docs/whatsapp-connection-troubleshooting.md`.
+
+## Arabic UI (RTL)
+
+`patches/arabic-rtl.patch` (against upstream `183b310`) adds:
+- `messages/ar.json`: all 2,568 strings in Modern Standard Arabic, with key/ICU parity enforced by `src/i18n/messages.test.ts`. Examples are adapted to Oman (+968 numbers, Sun–Thu hours, a GSW sample AI prompt).
+- `ar` registered in `next.config.ts`, `src/i18n/request.ts`, `src/lib/i18n/translate.ts` and `format-locale.ts`. The date/number locale is `ar-OM-u-nu-latn`, so digits stay Latin (0-9), which suits phone numbers and amounts.
+- `<html dir="rtl">` via `src/lib/i18n/direction.ts`, with the IBM Plex Sans Arabic font (next/font, `--font-arabic`).
+- Physical Tailwind classes converted to logical ones (ms/me/ps/pe/start/end/border-s/e/rounded-s/e/text-start/end) in 73 files, plus `rtl:` fixes for the switch, the mobile sidebar slide, the tremor bar-chart spacing and directional arrow/chevron icons.
+
+Apply it with `WACRM_LOCALE=ar scripts/setup-local.sh` (the default), or by hand: `git apply patches/arabic-rtl.patch`, then set `NEXT_PUBLIC_APP_LOCALE=ar` and restart `npm run dev` or rebuild. The locale is inlined at build time.
+Verify with `npx vitest run src/i18n/messages.test.ts` (13/13) and `npx tsc --noEmit`.
+Known gaps:
+- The theme mode label ("Dark") in the settings nav still comes from code.
+- The upstream currency list has no OMR.
+- Sheets keep `side="right"`.
