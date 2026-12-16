@@ -52,3 +52,5 @@ Known gaps:
 - The theme mode label ("Dark") in the settings nav still comes from code.
 - The upstream currency list has no OMR.
 - Sheets keep `side="right"`.
+
+Arabic step-by-step Meta Business + WhatsApp Cloud API setup: `docs/meta-whatsapp-setup-ar.md`.
