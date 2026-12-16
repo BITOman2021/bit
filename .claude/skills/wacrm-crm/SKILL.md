@@ -54,3 +54,4 @@ Known gaps:
 - Sheets keep `side="right"`.
 
 Arabic step-by-step Meta Business + WhatsApp Cloud API setup: `docs/meta-whatsapp-setup-ar.md`.
+Hostinger production deploy (Arabic, step by step): `docs/deploy-hostinger-ar.md`; build the deploy repo with `scripts/prepare-deploy-repo.sh`.
