@@ -2,7 +2,19 @@
   "mcpServers": {
     "ruflo": {
       "command": "npx",
-      "args": ["-y", "@claude-flow/cli@latest", "mcp", "start"]
+      "args": [
+        "-y",
+        "@claude-flow/cli@latest",
+        "mcp",
+        "start"
+      ]
+    },
+    "alphavantage": {
+      "command": "uvx",
+      "args": [
+        "marketdata-mcp-server",
+        "${ALPHAVANTAGE_API_KEY}"
+      ]
     }
   }
 }
