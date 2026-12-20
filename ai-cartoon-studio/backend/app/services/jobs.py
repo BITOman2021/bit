@@ -133,7 +133,10 @@ def h_tts(job: Job, ctx: Ctx) -> dict:
 
 def h_story(job: Job, ctx: Ctx) -> dict:
     ctx.progress(0.2, "writing")
-    return {"story": story_svc.generate(job.params)}
+    with session_scope() as db:  # the user's own characters: SAM KIDZ references first, then the general library
+        chars = db.query(Character).filter(Character.owner_id == job.owner_id).order_by((Character.workspace != "samkidz"), Character.id).all()
+        records = [{"id": c.id, "name": c.name, "profile": character_profile(c), "voice": c.voice or {}} for c in chars]
+    return {"story": story_svc.generate({**job.params, "records": records})}
 
 
 def h_animate(job: Job, ctx: Ctx) -> dict:
