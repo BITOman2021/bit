@@ -10,3 +10,11 @@
 
 Skipped: remotion/.agents/skills (Remotion maintainers' internal repo workflows), lemo-opuscar/tools/directory (duplicate plugin-directory edition).
 OpenMontage-dependent skills (need that repo cloned): video_toolkit, openmontage-remotion, acestep, ltx2, elevenlabs.
+
+# Web design and motion skills (2026-12-29)
+
+| Source | Commit | Skills | License |
+|---|---|---|---|
+| juliobsz/skills | f8ffba2 | awwwards | MIT (LICENSE in the skill folder) |
+| Moh4696/open-3d-skills | abb53d2 | threejs-scene, scroll-film | MIT (LICENSE in each skill folder) |
+| greensock/gsap-skills | aed9cfd | gsap-scrolltrigger, gsap-plugins | MIT (LICENSE in each skill folder) |
