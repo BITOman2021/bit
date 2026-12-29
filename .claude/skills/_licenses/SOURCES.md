@@ -10,3 +10,9 @@
 
 Skipped: remotion/.agents/skills (Remotion maintainers' internal repo workflows), lemo-opuscar/tools/directory (duplicate plugin-directory edition).
 OpenMontage-dependent skills (need that repo cloned): video_toolkit, openmontage-remotion, acestep, ltx2, elevenlabs.
+
+# Console skill pack (2026-12-29)
+
+| Source | Commit | Skills | License |
+|---|---|---|---|
+| Jakeschincariol/console-skill | a508929 | 11 (console-*) | MIT; parts adapted from hkmodd/ps2-recomp-Agent-SKILL (MIT) |
