@@ -8,10 +8,12 @@ import { computeTax, taxSettings } from "./services/finance";
 import { siteContent } from "./services/setup";
 export const langOf = (x: string): Lang => { if (x !== "ar" && x !== "en") redirect("/ar"); return x; };
 export type Loc = { params: Promise<{ locale: string }> };
+/** The hotel's booking and contact number, as given by its management. Used until another is saved in the setup wizard. */
+export const HOTEL_PHONE = "+96872450894";
 /** Everything the public pages know about the hotel. Missing facts stay missing; pages leave them out. */
 export const site = cache(async () => {
   const [p] = await db.select().from(s.properties).limit(1), content = await siteContent(db), tax = await taxSettings(db), docs = await db.select().from(s.documents).where(eq(s.documents.visibility, "public")).orderBy(s.documents.sort, s.documents.createdAt);
-  return { p: p ?? null, content, photos: (type: string, id?: string) => docs.filter((d) => d.entityType === type && (!id || d.entityId === id)), all: docs, gross: (n: number) => computeTax(n, tax).total, online: !!p?.onlineBookingEnabled };
+  return { p: p ?? null, phone: p?.phone || HOTEL_PHONE, content, photos: (type: string, id?: string) => docs.filter((d) => d.entityType === type && (!id || d.entityId === id)), all: docs, gross: (n: number) => computeTax(n, tax).total, online: !!p?.onlineBookingEnabled };
 });
 export type Photo = typeof s.documents.$inferSelect;
 export const roomTypes = cache(async () => { const t = await db.select().from(s.roomTypes).where(and(eq(s.roomTypes.active, true), eq(s.roomTypes.public, true))).orderBy(s.roomTypes.sort, s.roomTypes.basePrice), a = await db.select({ id: s.roomTypeAmenities.roomTypeId, a: s.roomAmenities }).from(s.roomTypeAmenities).innerJoin(s.roomAmenities, eq(s.roomAmenities.id, s.roomTypeAmenities.amenityId)); return t.map((x) => ({ ...x, amenities: a.filter((y) => y.id === x.id).map((y) => y.a) })); });

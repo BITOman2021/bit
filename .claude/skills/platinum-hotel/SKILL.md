@@ -8,7 +8,11 @@ Next.js 16 app in `platinum-hotel/`. Read `README.md`, then the file you change.
 ## Facts
 - Operating company: Funun Hospitality and Project Management LLC (FHG). It manages the hotel; do not call it the investor.
 - Booking and contact number: +968 72450894. Not confirmed as a WhatsApp number.
-- Not confirmed: star rating (keep stars off the logo), room count and types, prices, tax rates, address wording, photo rights. Show unconfirmed facts only as suggestions with a source. Never invent them.
+- Welcome message is signed by سارة بنت بلقاسم شرطاني, chief executive of Funun. The wording and the English spelling of the name await approval.
+- Hotel photographs live in `demo/photos` (git-ignored) with their source in `demo/main.tsx`; rights are not confirmed.
+- Not confirmed: star rating (show no stars), room count and types, prices, tax rates, address wording, photo rights. Show unconfirmed facts only as suggestions with a source. Never invent them.
+
+- Logo: the hotel has none yet; the earlier Platinum artwork was rejected. Use the Funun logo as the main mark (`public/brand/funun.png`, `funun-mark.png`, `public/icons/*`) and write "Platinum Hotel" as plain text. Never draw a hotel logo; replace these files when the original arrives.
 
 ## Rules
 - Money is integer baisa. Dates follow Asia/Muscat; accounting uses `properties.business_date`.

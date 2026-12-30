@@ -1,6 +1,8 @@
 /** What Next.js and Node give the application on a server, provided inside the page instead. */
 import { useSyncExternalStore } from "react";
 export const ASSETS: Record<string, string> = (globalThis as never as { __A?: Record<string, string> }).__A ?? {}; // "/brand/x.png" → data: address
+/** Data belongs to one build of the file. */
+const BUILD = (globalThis as never as { __build: string }).__build; export const FILES_DB = `platinum-files-${BUILD}`, DB_NAME = `platinum-${BUILD}`, SAVED = `ph-saved-${BUILD}`, JAR = `ph-jar-${BUILD}`;
 /* ── address ── */
 let url = new URL("https://preview.invalid/ar"); const subs = new Set<() => void>(); let show: () => void = () => undefined;
 export const here = () => url;
@@ -27,12 +29,12 @@ export const after = (f: () => unknown) => { setTimeout(async () => { await f();
 export const action = <A extends unknown[], R>(f: (...a: A) => Promise<R>) => async (...a: A): Promise<R | null> => { try { return await f(...a); } catch (e) { if (e instanceof Nav && e.to) { setTimeout(() => go(e.to!)); return null; } throw e; } };
 /* ── cookies and headers ── */
 const store = { get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
-export const jar = new Map<string, string>(JSON.parse(store.get("ph-jar") ?? "[]")); const keep = () => store.set("ph-jar", JSON.stringify([...jar]));
+export const jar = new Map<string, string>(JSON.parse(store.get(JAR) ?? "[]")); const keep = () => store.set(JAR, JSON.stringify([...jar]));
 export const cookies = async () => ({ get: (k: string) => (jar.has(k) ? { name: k, value: jar.get(k)! } : undefined), set: (k: string, v: string) => { jar.set(k, v); keep(); }, delete: (k: string | { name: string }) => { jar.delete(typeof k === "string" ? k : k.name); keep(); } });
 export const headers = async () => new Headers({ host: "preview.invalid", "x-forwarded-for": "preview", "user-agent": navigator.userAgent });
 /* ── uploaded files, kept on this device ── */
 export const files = new Map<string, Uint8Array>();
-const idb = () => new Promise<IDBDatabase>((ok, no) => { const r = indexedDB.open("platinum-preview-files", 1); r.onupgradeneeded = () => r.result.createObjectStore("f"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+const idb = () => new Promise<IDBDatabase>((ok, no) => { const r = indexedDB.open(FILES_DB, 1); r.onupgradeneeded = () => r.result.createObjectStore("f"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 export async function loadFiles() { try { const d = await idb(), st = d.transaction("f").objectStore("f"); await new Promise<void>((ok) => { const c = st.openCursor(); c.onsuccess = () => { const x = c.result; if (!x) return ok(); files.set(String(x.key), x.value); x.continue(); }; c.onerror = () => ok(); }); d.close(); } catch { /* memory only */ } }
 export async function putFile(k: string, v: Uint8Array | null) { if (v) files.set(k, v); else files.delete(k); try { const d = await idb(), st = d.transaction("f", "readwrite").objectStore("f"); if (v) st.put(v, k); else st.delete(k); d.close(); } catch { /* memory only */ } }
 /* ── confirm() is blocked in many viewers, so ask inside the page ── */

@@ -61,7 +61,7 @@
     "test:e2e": "tsx tests/e2e/prepare.ts && playwright test --trace off",
     "build:preview": "tsx demo/build.ts",
     "test:preview-db": "vitest run -c demo/vitest.config.ts",
-    "test:preview": "playwright test -c demo/playwright.config.ts --trace off"
+    "test:preview": "NO_PHOTOS=1 tsx demo/build.ts dist/older-preview.html && playwright test -c demo/playwright.config.ts --trace off"
   },
   "overrides": {
     "unzipper": "^0.12.5",

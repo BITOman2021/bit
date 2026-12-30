@@ -6,7 +6,7 @@ services:
     volumes: ["db:/var/lib/postgresql/data"]
     healthcheck: { test: ["CMD", "pg_isready", "-U", "platinum"], interval: 5s, retries: 20 }
   app:
-    build: .
+    build: { context: ., secrets: [dotenv] }
     restart: unless-stopped
     init: true
     env_file: .env
@@ -19,4 +19,5 @@ services:
     command: caddy reverse-proxy --from ${DOMAIN:?set it in .env} --to app:3000
     ports: ["80:80", "443:443"]
     volumes: ["caddy:/data"]
+secrets: { dotenv: { file: .env } }
 volumes: { db: {}, data: {}, caddy: {} }

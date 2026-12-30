@@ -8,6 +8,8 @@ export type Actor = { id: string | null; name: string; perms: Set<string>; depar
 const actor = (name: string, perms: Perm[]): Actor => ({ id: null, name, perms: new Set(perms), departments: new Set() });
 /** Used only by the public website flows; never built from a session. */
 export const WEBSITE = actor("Website", ["reservations.manage", "visitors.manage", "services.operate", "events.manage", "departments.all"]);
+/** A guest staying in the hotel, using the room-service page. The service limits it to their own room. */
+export const GUEST = actor("Guest", ["orders.operate", "housekeeping.operate", "maintenance.operate", "departments.all"]);
 export const SYSTEM = actor("System", ["reservations.manage", "whatsapp.operate"]);
 
 export const can = (a: Actor, p: Perm) => a.perms.has(p);

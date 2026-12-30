@@ -10,6 +10,7 @@ import * as Fin from "@/server/services/finance";
 import * as Hk from "@/server/services/operations";
 import * as Ord from "@/server/services/orders";
 import * as Res from "@/server/services/reservations";
+import * as Rs from "@/server/services/roomservice";
 import * as Rm from "@/server/services/rooms";
 import * as Set_ from "@/server/services/setup";
 /** Sample data for training, tests and the phone preview ONLY. Names and prices are made up and do not describe the hotel. */
@@ -32,6 +33,7 @@ for (let i = 1; i <= 24; i++) { const from = i <= 14 ? 0 : i - 13, r = await tx(
   if (i <= 10) { const [l] = await db.select().from(s.reservationRooms).where(sql`reservation_id=${r.id}`), room = (await Res.freeRooms(db, r.checkIn, r.checkOut)).find((x) => x.room_type_id === l.roomTypeId && x.housekeeping === "clean")!; await tx((t) => Res.assignRoom(t, a, { reservationRoomId: l.id, roomId: room.id })); await tx((t) => Res.checkIn(t, a, { id: r.id })); await tx((t) => Fin.recordPayment(t, a, { folioId: r.folioId, amount: 20000 + i * 1000, method: i % 2 ? "card" : "cash", reference: i % 2 ? `DEMO-CARD-${i}` : undefined })); if (i % 3 === 0) { const o = await tx((t) => Ord.createOrder(t, a, { department: "restaurant", type: "room_service", reservationId: r.id, items: [{ productId: pr.grill, quantity: 1 }] })); await tx((t) => Ord.closeOrder(t, a, { id: o.id })); } } }
 for (let i = 0; i < 5; i++) await tx((t) => Fac.createTicket(t, a, { serviceId: i % 2 ? sv.gym : sv.pool, startsAt: new Date(Date.now() + 5 * 6e4), adults: 2, children: i % 2 ? 0 : 1, partyType: "family", visitor: { fullName: `زائر تجريبي ${i + 1}`, phone: "91110000" }, source: "reception", payment: { method: "cash" } }).catch((x) => { console.warn("ticket skipped:", x.en); return null as never; }));
 for (const k of ["grill", "soup", "coffee"]) { const o = await tx((t) => Ord.createOrder(t, a, { department: k === "coffee" ? "cafe" : "restaurant", type: "dine_in", tableNo: "4", items: [{ productId: pr[k], quantity: 2 }] })); await tx((t) => Ord.closeOrder(t, a, { id: o.id, method: "card", reference: "DEMO-POS" })); }
+const [st] = await db.select().from(s.reservations).where(sql`status='checked_in'`).orderBy(s.reservations.ref).limit(1); await tx((t) => Rs.guestOrder(t, { token: st.accessToken, items: [{ productId: pr.soup, quantity: 1 }, { productId: pr.coffee, quantity: 2 }], notes: "بدون بصل (تجريبي)" })); await tx((t) => Rs.guestRequest(t, { token: st.accessToken, kind: "towels" }));
 await tx((t) => Ev.createEvent(t, a, { title: "حفل تجريبي", eventType: "wedding", venueId: hall, startsAt: at(12, "18:00"), endsAt: at(12, "23:00"), attendees: 120, guest: g(99), source: "phone" }));
 await tx((t) => Hk.createMaintenance(t, a, { title: "تسريب مكيف (تجريبي)", priority: "high", department: "pool" })); await tx((t) => Hk.generateStayTasks(t, a)); await tx((t) => Hk.closeShift(t, a, { countedCash: 0, notes: "إغلاق تجريبي" }).catch(() => null as never));
 }

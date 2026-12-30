@@ -17,6 +17,7 @@ import * as Rep from "@/server/services/reports";
 import * as Res from "@/server/services/reservations";
 import * as Rooms from "@/server/services/rooms";
 import { seedReference } from "@/server/services/reference";
+import * as Rs from "@/server/services/roomservice";
 import * as Setup from "@/server/services/setup";
 
 const today = muscatDate(), tx = <T>(f: (t: Tx) => Promise<T>) => db.transaction(f);
@@ -70,6 +71,19 @@ describe("W1–W4 reservations, availability, confirmation", () => {
   it("changes dates only when free, keeps group rooms together, and cancels with history", async () => {
     const g = await book("Group", 130, 132, { adults: 12, rooms: [{ roomTypeId: dbl, quantity: 9 }], groupName: "Tour" }); expect(await linesOf(g.id)).toHaveLength(9); await book("Other", 133, 134, { rooms: [{ roomTypeId: dbl, quantity: 2 }] }); expect(await code(tx((t) => Res.changeDates(t, admin, { id: g.id, checkIn: addDays(today, 131), checkOut: addDays(today, 134) })))).toBe("UNAVAILABLE"); const u = await tx((t) => Res.changeDates(t, admin, { id: g.id, checkIn: addDays(today, 130), checkOut: addDays(today, 133) })); expect(u.estimatedNet).toBe(40000 * 9 * 3);
     await tx((t) => Res.cancelReservation(t, admin, { id: g.id, reason: "client" })); expect((await Rooms.minFree(db, dbl, addDays(today, 130), addDays(today, 131)))).toBe(10); expect((await db.select().from(s.reservationHistory).where(eq(s.reservationHistory.reservationId, g.id))).map((h) => h.action).sort()).toEqual(["cancelled", "created", "dates_changed"]);
+  });
+});
+
+describe("room service for guests in the hotel", () => {
+  it("lets a guest order to their own room only while staying, and never sets the price", async () => {
+    const { r, room } = await arrive("Room Guest"), out = await book("Not here", 60, 61), dish = await tx((t) => Ord.saveProduct(t, admin, { department: "restaurant", categoryAr: "أ", categoryEn: "Mains", nameAr: "ق", nameEn: "Plate", price: 4000, trackStock: false })), hidden = await tx((t) => Ord.saveProduct(t, admin, { department: "restaurant", categoryAr: "أ", categoryEn: "Mains", nameAr: "خ", nameEn: "Staff only", price: 1, trackStock: false, public: false }));
+    const order = (token: string, productId = dish.id, quantity = 1, roomId?: string) => tx((t) => Rs.guestOrder(t, { token, roomId, items: [{ productId, quantity }] }));
+    expect(await tx((t) => Rs.signIn(t, { room: room.number, phone: "91234567" }))).toBeTruthy(); expect(await code(tx((t) => Rs.signIn(t, { room: room.number, phone: "91234568" })))).toBe("NOT_FOUND");
+    expect(await code(order(out.accessToken))).toBe("NOT_STAYING"); expect(await code(order(r.accessToken, hidden.id))).toBe("GONE"); expect(await code(order(r.accessToken, dish.id, 21))).toBe("TOO_MANY"); expect(await code(order(r.accessToken, dish.id, 1, dbl))).toBe("ROOM");
+    const [a] = await order(r.accessToken, dish.id, 2), before = (await totals(r.folioId)).charges; expect(a.createdBy).toBeNull(); expect(a.type).toBe("room_service"); await tx((t) => Ord.closeOrder(t, admin, { id: a.id })); expect((await totals(r.folioId)).charges - before).toBe(Math.round(8000 * 1.176));
+    const [b] = await order(r.accessToken); await tx((t) => Rs.guestCancel(t, { token: r.accessToken, id: b.id })); const [d] = await order(r.accessToken); await tx((t) => Ord.moveOrder(t, admin, { id: d.id, to: "preparing" })); expect(await code(tx((t) => Rs.guestCancel(t, { token: r.accessToken, id: d.id })))).toBe("STATE"); expect(await code(tx((t) => Rs.guestCancel(t, { token: out.accessToken, id: d.id })))).toBe("NOT_STAYING");
+    const h = await tx((t) => Rs.guestRequest(t, { token: r.accessToken, kind: "towels" })); expect(h.roomId).toBe(room.id); const m = await tx((t) => Rs.guestRequest(t, { token: r.accessToken, kind: "repair", notes: "AC" })); expect("number" in m && m.number).toMatch(/^MNT/);
+    expect(Rs.isOpen({ openTime: "18:00", closeTime: "02:00" }, "01:00")).toBe(true); expect(Rs.isOpen({ openTime: "18:00", closeTime: "02:00" }, "12:00")).toBe(false);
   });
 });
 

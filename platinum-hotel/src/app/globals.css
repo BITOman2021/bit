@@ -31,7 +31,6 @@
   .label { @apply mb-1 block text-[13px] font-medium text-ink; }
   .panel { @apply rounded-lg border border-plat-200 bg-white; }
   .num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
-  .mark-mask { mask: url(/brand/mark.png) center / contain no-repeat; -webkit-mask: url(/brand/mark.png) center / contain no-repeat; }
   .wrap { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8; }
 }
 @media (prefers-reduced-motion: no-preference) { .ripple { animation: ripple 9s ease-in-out infinite alternate; } @keyframes ripple { to { transform: translateX(-3%); } } }
