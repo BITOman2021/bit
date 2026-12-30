@@ -1,0 +1,20 @@
+:root {
+  --sk-navy: #10286E;
+  --sk-yellow: #FFD600;
+  --sk-cream: #FFF8E1;
+  --sk-maroon: #8B1F2B;
+
+  --sk-logo-sky: #39A5E8;
+  --sk-logo-teal: #36CCA6;
+  --sk-logo-pink: #F14E78;
+  --sk-logo-green: #57CD26;
+
+  --sk-sami: #8B1F2B;
+  --sk-sarah: #F352AF;
+  --sk-birro-bony: #0A7FF3;
+  --sk-safsoof: #F1D11A;
+
+  --sk-font: "Cairo", sans-serif;
+  --sk-weight-title: 900;
+  --sk-weight-text: 600;
+}
