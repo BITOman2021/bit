@@ -4,7 +4,7 @@ const W=path.resolve(process.argv[2]),b=f=>fs.readFileSync(path.join(W,f)).toStr
 const F=(n,f,w)=>`@font-face{font-family:${n};font-weight:${w};src:url(data:font/woff2;base64,${b('font/node_modules/@fontsource/'+f)})}`;
 const logo=`data:image/png;base64,${b('logo.png')}`,night=`data:image/jpeg;base64,${b('night.jpg')}`;
 // ===== editable contact data =====
-const IG='platinumhotelmuscat', EMAIL='Reservations@ftt-oman.com', PHONE='', PRICE='16';
+const IG='platinumhotelmuscat', EMAIL='Reservations@ftt-oman.com', PHONE='+968 7245 0894', PRICE='16';
 const css=F('Am','amiri/files/amiri-arabic-400-normal.woff2',400)+F('Am','amiri/files/amiri-arabic-700-normal.woff2',700)
 +F('Ta','tajawal/files/tajawal-arabic-400-normal.woff2',400)+F('Ta','tajawal/files/tajawal-arabic-500-normal.woff2',500)
 +F('Ci','cinzel/files/cinzel-latin-400-normal.woff2',400)+F('Tl','tajawal/files/tajawal-latin-400-normal.woff2',400)
@@ -30,7 +30,8 @@ const S={
  endtag:line(810)+`<div class="abs g" style="top:850px;font:700 88px/1.7 Am">إقامتكم... شرفٌ لنا</div>`,
  endcta:`<div class=abs style="top:1060px"><span style="display:inline-block;border:2px solid #e0b95f;border-radius:60px;padding:10px 70px 16px;font:700 50px/1.6 Am;color:#f6dd92">احجزوا إقامتكم الآن</span></div>
  ${PRICE?`<div class=abs style="top:1205px;font:400 40px/1.6 Am;color:#eadcb8">ابتداءً من <span style="font:400 44px Tl;color:#f6dd92">${PRICE}</span> ريالًا عُمانيًا لليلة</div>`:''}
- <div class=abs style="top:1320px;direction:ltr;font:400 38px/1.75 Tl;color:#f7efdc">@${IG}<br>${EMAIL}${PHONE?'<br>'+PHONE:''}</div>`,
+ ${PHONE?`<div class=abs style="top:1300px;direction:ltr;font:400 66px/1.4 Tl;color:#f6dd92;letter-spacing:1px">${PHONE}</div>`:''}
+ <div class=abs style="top:${PHONE?1410:1320}px;direction:ltr;font:400 38px/1.75 Tl;color:#f7efdc">@${IG}<br>${EMAIL}</div>`,
 };
 ['في قلب الخوير<br>حيث تنبض مسقط بالحياة','صرحٌ يروي بعمارته أصالة المكان','هنا... تُفتح لكم الأبواب بابتسامة','وتبدأ الحكاية بكلمة<br>أهلًا وسهلًا','بهوٌ تتعانق فيه الزخارف','واستقبالٌ يعتني<br>بأدقّ تفاصيل إقامتكم','على إطلالةٍ مفتوحة<br>على أفق المدينة','مسبحٌ يهدأ عنده الوقت','ويصفو البال مع كل رشفة','غرفٌ أُعدّت لراحتكم','لتستيقظوا على صباحٍ يليق بكم','مع دفء الضيافة العُمانية'].forEach((t,i)=>S['c'+(i+1)]=cap(t));
 (async()=>{const br=await chromium.launch(),p=await br.newPage({viewport:{width:1080,height:1920}});
