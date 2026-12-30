@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment: { POSTGRES_USER: platinum, POSTGRES_DB: platinum, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set it in .env}" }
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "platinum"], interval: 5s, retries: 20 }
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment: { DATABASE_URL: "postgres://platinum:${POSTGRES_PASSWORD}@db:5432/platinum", STORAGE_DIR: /data/storage, BACKUP_DIR: /data/backups }
+    depends_on: { db: { condition: service_healthy } }
+    volumes: ["data:/data"]
+  web:
+    image: caddy:2
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMAIN:?set it in .env} --to app:3000
+    ports: ["80:80", "443:443"]
+    volumes: ["caddy:/data"]
+volumes: { db: {}, data: {}, caddy: {} }
