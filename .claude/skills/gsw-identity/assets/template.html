@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GSW document</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box; margin: 0 }
+body { font: 400 10.5pt/1.55 var(--gsw-body); color: var(--gsw-text); -webkit-print-color-adjust: exact; print-color-adjust: exact }
+[lang=ar] { font-family: var(--gsw-ar); direction: rtl; letter-spacing: 0 }
+.page { position: relative; width: 210mm; height: 297mm; overflow: hidden; break-after: page; background: #fff }
+.page:last-child { break-after: auto }
+
+.cover { background: radial-gradient(circle at 75% 25%, var(--gsw-navy-mid), var(--gsw-navy) 45%, var(--gsw-navy-deep)); color: #fff; padding: 22mm 20mm }
+.wing { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--gsw-gold); stroke-width: .35 }
+.cover > :not(.wing) { position: relative }
+.plate { display: inline-block; background: #fff; border-radius: 4mm; padding: 5mm 6mm }
+.plate img { display: block; width: 52mm }
+.kicker { margin-top: 34mm; color: var(--gsw-gold); font-weight: 600; font-size: 10pt; letter-spacing: .22em }
+.kicker-ar { color: var(--gsw-gold); font-size: 13pt; font-weight: 700; text-align: left }
+.cover h1 { font: 700 38pt/1.15 var(--gsw-display); margin-top: 7mm }
+.cover h1 em { display: block; font-style: normal; color: var(--gsw-gold) }
+.cover h2 { font: 700 24pt/1.5 var(--gsw-ar-display); margin-top: 5mm; text-align: left }
+.info { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 10mm; margin-top: 16mm }
+.info div { border-left: .8mm solid var(--gsw-gold); padding-left: 4mm }
+.info small { display: block; color: var(--gsw-gold-light); font-size: 8.5pt }
+.cover .foot { position: absolute; left: 20mm; right: 20mm; bottom: 16mm; border-top: .2mm solid var(--gsw-gold); padding-top: 4mm; display: flex; justify-content: space-between; font-size: 9pt }
+
+.inner { padding: 12mm 16mm 24mm }
+.head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 3mm; border-bottom: .5mm solid var(--gsw-navy); position: relative; font-size: 8.5pt; color: var(--gsw-muted) }
+.head::after { content: ""; position: absolute; left: 0; bottom: -.9mm; width: 28mm; height: 1.3mm; background: var(--gsw-gold) }
+.head img { height: 14mm }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 13mm; padding: 0 16mm; background: var(--gsw-navy); border-top: .8mm solid var(--gsw-gold); color: #fff; font-size: 8.5pt; display: flex; justify-content: space-between; align-items: center }
+h3 { font: 700 18pt/1.3 var(--gsw-display); color: var(--gsw-navy); margin: 9mm 0 4mm }
+h3 [lang=ar] { color: var(--gsw-gold); font-weight: 700; font-size: 16pt }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm }
+.kpis div { background: linear-gradient(135deg, var(--gsw-navy-mid), var(--gsw-navy-deep)); color: #fff; border-bottom: 1mm solid var(--gsw-gold); border-radius: 2mm; padding: 4mm; text-align: center; font-size: 9pt }
+.kpis b { display: block; font: 700 22pt/1.3 var(--gsw-display); color: var(--gsw-gold) }
+.kpis span { display: block }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm }
+.cards div { border: .2mm solid var(--gsw-rule); border-top: 1mm solid var(--gsw-navy); border-radius: 2mm; padding: 4mm }
+.cards i { float: left; width: 8mm; height: 8mm; margin-right: 3mm; border-radius: 50%; background: var(--gsw-gold); color: var(--gsw-navy); font: 700 11pt/8mm var(--gsw-display); text-align: center }
+.cards b { color: var(--gsw-navy) }
+.cards p[lang=ar] { clear: both; color: var(--gsw-gold-dark); font-weight: 700; padding-top: 1mm }
+table { width: 100%; border-collapse: collapse; font-size: 9.5pt }
+th { background: var(--gsw-navy); color: #fff; text-align: left; font-weight: 600; padding: 2.4mm 3mm }
+td { padding: 2.2mm 3mm; border-bottom: .2mm solid var(--gsw-rule); vertical-align: top }
+td [lang=ar] { display: block; text-align: left; color: var(--gsw-muted); font-size: 9pt }
+.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+.band td { background: var(--gsw-cream); color: var(--gsw-navy); font-weight: 600 }
+.band td:first-child { border-left: 1mm solid var(--gsw-gold) }
+.total td { background: var(--gsw-navy); color: var(--gsw-gold); font-weight: 600; font-size: 11pt }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <svg class="wing" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M95 0C130 60 175 95 210 105M108 0C140 52 180 82 210 90M121 0C150 44 185 69 210 75M134 0C160 36 190 56 210 60M147 0C170 28 195 43 210 45M160 0C180 20 200 30 210 30" opacity=".55"/>
+    <path d="M210 215C170 225 135 255 120 297M210 228C178 237 150 262 137 297M210 241C186 249 165 269 154 297M210 254C194 261 180 276 171 297" opacity=".35"/>
+  </svg>
+  <div class="plate"><img src="gsw-logo.png" alt="Global Snow Wing"></div>
+  <p class="kicker">TECHNICAL &amp; COMMERCIAL PROPOSAL</p>
+  <p class="kicker-ar" lang="ar">العرض الفني والمالي</p>
+  <h1>[Project title]<em>[Second line]</em></h1>
+  <h2 lang="ar">[عنوان المشروع بالعربية]</h2>
+  <div class="info">
+    <div><small>Client · <span lang="ar">العميل</span></small>[____]</div>
+    <div><small>Location · <span lang="ar">الموقع</span></small>[____]</div>
+    <div><small>Reference · <span lang="ar">المرجع</span></small>[____]</div>
+    <div><small>Date · Rev · <span lang="ar">التاريخ</span></small>[____]</div>
+  </div>
+  <div class="foot"><span>We Build Your Vision</span><span>[contact details]</span></div>
+</section>
+
+<section class="page inner">
+  <div class="head"><img src="gsw-logo.png" alt="Global Snow Wing"><span>REF [____]<br>Page 2 / 2 · <span lang="ar">صفحة 2</span></span></div>
+
+  <h3>Overview · <span lang="ar">نظرة عامة</span></h3>
+  <div class="kpis">
+    <div><b>[__]</b>[Label]<span lang="ar">[الوصف]</span></div>
+    <div><b>[__]</b>[Label]<span lang="ar">[الوصف]</span></div>
+    <div><b>[__]</b>[Label]<span lang="ar">[الوصف]</span></div>
+  </div>
+
+  <h3>Scope of Work · <span lang="ar">نطاق العمل</span></h3>
+  <div class="cards">
+    <div><i>A</i><b>[Scope item]</b><br>[Description]<p lang="ar">[بند العمل]</p></div>
+    <div><i>B</i><b>[Scope item]</b><br>[Description]<p lang="ar">[بند العمل]</p></div>
+  </div>
+
+  <h3>Bill of Quantities · <span lang="ar">جدول الكميات</span></h3>
+  <table>
+    <tr><th>#</th><th>Description · <span lang="ar">الوصف</span></th><th>Unit</th><th class="n">Qty</th><th class="n">Rate (OMR)</th><th class="n">Amount (OMR)</th></tr>
+    <tr class="band"><td>1</td><td colspan="5">[Section] · <bdi>[القسم]</bdi></td></tr>
+    <tr><td>1.1</td><td>[Item description]<span lang="ar">[وصف البند]</span></td><td>No. <bdi>عدد</bdi></td><td class="n">[__]</td><td class="n">[____]</td><td class="n">[____]</td></tr>
+    <tr><td>1.2</td><td>[Item description]<span lang="ar">[وصف البند]</span></td><td>No. <bdi>عدد</bdi></td><td class="n">[__]</td><td class="n">[____]</td><td class="n">[____]</td></tr>
+    <tr class="total"><td colspan="5">Grand Total · <bdi>الإجمالي</bdi></td><td class="n">[____]</td></tr>
+  </table>
+
+  <div class="bar"><span>We Build Your Vision</span><span>[contact details]</span></div>
+</section>
+
+</body>
+</html>
