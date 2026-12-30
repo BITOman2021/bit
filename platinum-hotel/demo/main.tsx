@@ -6,6 +6,8 @@ import { ROUTES } from "virtual:routes";
 import { say, Toaster } from "@/components/form";
 import { signIn } from "@/server/actions/act";
 import { adminLang, explain } from "@/server/web";
+import { PERMISSIONS } from "@/lib/access";
+import { saveFile } from "@/server/services/files";
 import { runJobs } from "@/server/jobs";
 import { seedDemo } from "../scripts/demo-data";
 import { client, db, open } from "./db";
@@ -91,6 +93,13 @@ addEventListener("submit", (e) => { if (e.defaultPrevented) return; const f = e.
 /* ── start ── */
 const drop = (n: string) => new Promise<void>((ok) => { const r = indexedDB.deleteDatabase(n); r.onsuccess = r.onerror = r.onblocked = () => ok(); });
 const ready = async () => (await client.query<{ ok: boolean }>("select to_regclass('preview_ready') is not null ok")).rows[0].ok;
+/** The hotel's own published photographs, uploaded through the same service staff use, each with its source. */
+const PHOTOS: [string, string, string, string, string][] = [["07", "site", "", "بهو الفندق", "Hotel lobby"], ["06", "site", "", "مسبح السطح", "Rooftop pool"], ["09", "site", "", "كافيه أرابيكا", "Cafe Arabica"], ["02", "site", "", "غرفة نوم الجناح الرئاسي", "Presidential Suite bedroom"], ["04", "site", "", "قاعة مجلس للاجتماعات", "Majlis Boardroom"], ["11", "site", "", "مطعم سماح", "Samah Restaurant"], ["03", "site", "", "غرفة نوم الجناح الملكي", "Royal Suite bedroom"],
+  ["01", "room_type", "DEMO-S", "غرفة نوم الجناح الرئاسي", "Presidential Suite bedroom"], ["10", "room_type", "DEMO-D", "غرفة في فندق بلاتينيوم", "Room at the Platinum"], ["05", "department", "pool", "مسبح السطح", "Rooftop pool"], ["06", "department", "day_use", "مسبح السطح", "Rooftop pool"], ["11", "department", "restaurant", "مطعم سماح", "Samah Restaurant"], ["09", "department", "cafe", "كافيه أرابيكا", "Cafe Arabica"], ["04", "venue", "meeting_room", "قاعة مجلس للاجتماعات", "Majlis Boardroom"]];
+async function photographs() {
+  const have = (globalThis as { __photos?: Record<string, string> }).__photos ?? {}, find = async (type: string, k: string) => type === "room_type" ? (await db.execute<{ id: string }>(sql`select id from room_types where code=${k}`)).rows[0]?.id : type === "venue" ? (await db.execute<{ id: string }>(sql`select id from meeting_rooms where kind=${k}`)).rows[0]?.id : k || "gallery", me = (await db.execute<{ id: string }>(sql`select id from employees where email='admin@demo.test'`)).rows[0].id;
+  for (const [n, type, k, captionAr, captionEn] of PHOTOS) { const id = have[n] && await find(type, k); if (id) await db.transaction((t) => saveFile(t, { id: me, name: "Preview", perms: new Set(PERMISSIONS.map((p) => p[0])), departments: new Set() }, { entityType: type, entityId: id, name: `${n}.webp`, data: Buffer.from(have[n], "base64"), captionAr, captionEn, rightsNote: "صورة نشرتها إدارة الفندق على Tripadvisor، وحق الاستخدام بانتظار تأكيد الفندق / Published by hotel management on Tripadvisor; usage rights to be confirmed" })); }
+}
 /** PGlite would copy the whole store after every query. Copy once instead, when work pauses or the page is left. */
 function saver() {
   const fs = (client as unknown as { fs: { syncToFs(relaxed?: boolean): Promise<void> } }).fs, write = fs.syncToFs.bind(fs); let timer = 0, busy: Promise<void> | null = null, dirty = false;
@@ -104,7 +113,7 @@ async function boot() {
   let kept = true, known = false; const dataDir = `idb://${DB_NAME}`; try { known = localStorage.getItem("ph-saved") === "1"; } catch { /* private */ }
   try { if (known) { await open({ ...base, dataDir }); if (!(await ready())) { await client.close(); known = false; } } if (!known) { await drop(`/pglite/${DB_NAME}`); await open({ ...fresh, dataDir }); } }
   catch (e) { console.warn("storage not available, keeping data in memory", e); kept = known = false; await open(fresh); } (globalThis as { __kept?: boolean }).__kept = kept;
-  const keep = kept ? saver() : null; await loadFiles(); if (!known) { __step("sample"); await seedDemo(PASS); await client.exec("create table preview_ready(at timestamptz default now())"); jar.clear(); }
+  const keep = kept ? saver() : null; await loadFiles(); if (!known) { __step("sample"); await seedDemo(PASS); await photographs(); await client.exec("create table preview_ready(at timestamptz default now())"); jar.clear(); }
   document.getElementById("splash")?.remove(); root = createRoot(document.getElementById("app")!); onShow(() => { void show(); }); start(); setTimeout(() => keep?.(), 1200); setInterval(() => { runJobs().catch((e) => console.error("jobs", e)); }, 60_000);
 }
 void ASSETS; boot().catch((e) => { console.error(e); __step("failed"); });
