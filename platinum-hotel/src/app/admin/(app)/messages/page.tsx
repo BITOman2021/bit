@@ -1,0 +1,6 @@
+import { sql } from "drizzle-orm";
+import { Do, Empty, Num, Page, Pill, Section } from "@/components/ui";
+import { fmtDateTime } from "@/lib/core";
+import { q } from "@/server/q";
+import { guard } from "@/server/web";
+export default async function P() { const c = await guard("reservations.manage", "whatsapp.operate"), { t, l } = c, r = await q(sql`select m.*,e.name by from contact_messages m left join employees e on e.id=m.handled_by order by handled_at is not null,m.created_at desc limit 100`); return <Page title={t("رسائل الموقع", "Website messages")}><Section pad={false}>{!r.length ? <Empty>{t("لا توجد رسائل", "No messages")}</Empty> : <ul className="divide-y divide-plat-100">{r.map((m) => <li key={m.id} className="flex flex-wrap items-start justify-between gap-4 px-4 py-4 text-sm"><div className="max-w-2xl"><b className="font-medium">{m.name}</b> <span className="text-mute"><a className="hover:underline" href={`tel:${m.phone}`}><Num>{m.phone}</Num></a> {m.email && <a className="hover:underline" href={`mailto:${m.email}`}>{m.email}</a>}</span><p dir="auto" className="mt-1 whitespace-pre-wrap">{m.message}</p><span className="text-xs text-mute">{fmtDateTime(m.created_at, l)}</span></div>{m.handled_at ? <Pill t="good">{t("تابعها", "Handled by")} {m.by}</Pill> : <Do c={c} op="contact.done" v={{ id: m.id }} />}</li>)}</ul>}</Section></Page>; }

@@ -75,7 +75,7 @@ export async function createReservation(tx: Tx, a: Actor, v: ReservationInput) {
   if (v.checkIn < (a === WEBSITE ? today : p.businessDate)) fail("تاريخ الوصول في الماضي", "The arrival date is in the past", "DATES");
   if (nightsBetween(today, v.checkIn) > b.maxAdvanceDays) fail("تاريخ الوصول بعيد جداً", "The arrival date is too far ahead", "DATES");
   if (a === WEBSITE && !p.onlineBookingEnabled) fail("الحجز عبر الموقع غير مفعّل حالياً، يرجى الاتصال بالفندق", "Online booking is not open yet. Please call the hotel", "ONLINE_CLOSED");
-  if (v.nightlyOverride !== undefined) need(a, "rooms.manage");
+  if (v.nightlyOverride != null) need(a, "rooms.manage");
   if (v.source === "corporate" && !v.corporateId) fail("اختر حساب الشركة", "Choose the corporate account");
   await expireHolds(tx); await lockTypes(tx, v.rooms.map((r) => r.roomTypeId));
   for (const r of v.rooms) if ((await minFree(tx, r.roomTypeId, v.checkIn, v.checkOut)) < r.quantity) fail("لم يعد العدد المطلوب متاحاً في هذه التواريخ", "The rooms you chose are no longer available for these dates", "UNAVAILABLE");

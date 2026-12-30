@@ -1,0 +1,11 @@
+import Link from "next/link";
+import { Ask, Band, Facts, Img, Top } from "@/components/site";
+import { money } from "@/lib/core";
+import { langOf, roomTypes, site, type Loc } from "@/server/site";
+export const generateMetadata = async ({ params }: Loc) => ({ title: langOf((await params).locale) === "ar" ? "الغرف والأجنحة" : "Rooms and suites" });
+export default async function P({ params }: Loc) {
+  const l = langOf((await params).locale), t = (a: string, e: string) => (l === "ar" ? a : e), { p, photos, gross } = await site(), r = await roomTypes();
+  const Offer = ({ x }: { x: (typeof r)[number] }) => <div><Facts x={x} l={l} /><div className="mt-5 flex flex-wrap items-center gap-5"><span>{t("من", "From")} <b className="num font-display text-xl font-medium">{money(gross(x.basePrice), l)}</b> {t("لليلة", "a night")}</span><Link className="btn btn-main" href={`/${l}/booking`}>{t("تحقق من التوفر", "Check availability")}</Link></div></div>;
+  return <><Top l={l} title={t("الغرف والأجنحة", "Rooms and suites")} photo={r.map((x) => photos("room_type", x.id)[0]).find(Boolean)} lead={p?.checkInTime && p.checkOutTime && <>{t("الدخول من", "Check-in from")} <span className="num">{p.checkInTime.slice(0, 5)}</span>{t("، والمغادرة حتى", ", check-out until")} <span className="num">{p.checkOutTime.slice(0, 5)}</span></>} />
+    <Band>{r.length ? <ul className="space-y-16">{r.map((x, i) => { const ph = photos("room_type", x.id)[0]; return <li key={x.id} className={ph ? "grid items-center gap-8 lg:grid-cols-2 lg:gap-14" : "grid gap-6 border-t border-plat-300 pt-8 lg:grid-cols-2 lg:gap-14"}>{ph && <Link href={`/${l}/rooms/${x.code.toLowerCase()}`} className={i % 2 ? "lg:order-2" : ""}><Img p={ph} l={l} cls="aspect-3/2 w-full rounded" /></Link>}<div><h2 className="text-2xl font-medium sm:text-3xl"><Link className="hover:text-gold" href={`/${l}/rooms/${x.code.toLowerCase()}`}>{t(x.nameAr, x.nameEn)}</Link></h2><p className="mt-3 max-w-prose text-mute">{t(x.descriptionAr ?? "", x.descriptionEn ?? "")}</p>{ph && <div className="mt-6"><Offer x={x} /></div>}</div>{!ph && <Offer x={x} />}</li>; })}</ul> : <Ask l={l} phone={p?.phone}>{t("تفاصيل الغرف وأسعارها ستُنشر هنا قريباً. يمكنك الحجز الآن عبر الاتصال بالفندق.", "Room details and prices will be published here soon. For now, book by calling the hotel.")}</Ask>}</Band></>;
+}

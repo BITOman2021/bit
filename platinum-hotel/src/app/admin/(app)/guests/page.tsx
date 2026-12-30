@@ -1,0 +1,10 @@
+import { sql } from "drizzle-orm";
+import { Filters } from "@/components/form";
+import { A, Num, Op, Page, Pill, Section, Table } from "@/components/ui";
+import { fmtDate } from "@/lib/core";
+import { q } from "@/server/q";
+import { guard } from "@/server/web";
+export default async function P({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const c = await guard("reservations.view", "reservations.manage"), { t, l } = c, k = (await searchParams).q?.trim() ?? "", like = `%${k.replace(/[%_\\]/g, "\\$&")}%`, rows = await q(sql`select g.*,(select count(*)::int from reservations r where r.guest_id=g.id and r.status in ('checked_in','checked_out')) stays,(select max(check_in)::text from reservations r where r.guest_id=g.id and r.status in ('checked_in','checked_out')) last from guests g where ${k ? sql`(full_name ilike ${like} or phone ilike ${like} or email ilike ${like} or id_number ilike ${like})` : sql`true`} order by g.created_at desc limit 100`);
+  return <Page title={t("النزلاء", "Guests")} actions={<Op c={c} op="guest.save" text={t("إضافة نزيل", "Add guest")} cls="btn btn-main" />}><Filters><label className="grow sm:max-w-sm"><span className="label">{t("بحث", "Search")}</span><input type="search" name="q" defaultValue={k} placeholder={t("الاسم أو الهاتف أو البريد أو الهوية", "Name, phone, email or ID")} className="field" /></label><button className="btn btn-soft">{t("بحث", "Search")}</button></Filters><Section pad={false}><Table empty={t("لا يوجد نزلاء مطابقون", "No matching guests")} head={[t("الاسم", "Name"), t("الهاتف", "Phone"), t("الجنسية", "Nationality"), { h: t("الإقامات", "Stays"), end: true }, t("آخر إقامة", "Last stay"), ""]} rows={rows.map((r) => [<A key="a" href={`/admin/guests/${r.id}`}>{r.full_name}</A>, <Num key="p">{r.phone}</Num>, r.nationality, <Num key="n">{r.stays}</Num>, r.last ? fmtDate(r.last, l) : "", <span key="f" className="flex gap-1">{r.vip && <Pill t="info">{t("مميز", "VIP")}</Pill>}{r.blocked && <Pill t="bad">{t("محظور", "Blocked")}</Pill>}</span>])} /></Section></Page>;
+}

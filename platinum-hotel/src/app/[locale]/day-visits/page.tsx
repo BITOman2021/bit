@@ -1,0 +1,14 @@
+import { SiteForm } from "@/components/siteclient";
+import { Ask, Band, H2, PriceList, Top } from "@/components/site";
+import { choices, field, when, who } from "@/components/sitefields";
+import { money, muscatDate } from "@/lib/core";
+import { label } from "@/lib/labels";
+import { buyTicket } from "@/server/actions/site";
+import { departments, langOf, services, site, type Loc } from "@/server/site";
+export const generateMetadata = async ({ params }: Loc) => ({ title: langOf((await params).locale) === "ar" ? "الزيارات اليومية" : "Day visits" });
+export default async function P({ params }: Loc) {
+  const l = langOf((await params).locale), t = (a: string, e: string) => (l === "ar" ? a : e), x = field(l), { p, gross, photos } = await site(), pass = (await services()).filter((s) => s.kind === "pass"), ds = await departments(), dn = (c: string) => { const d = ds.find((y) => y.code === c); return d ? t(d.nameAr, d.nameEn) : ""; };
+  return <><Top l={l} title={t("الزيارات اليومية", "Day visits")} photo={photos("department", "day_use")[0] ?? photos("department", "pool")[0]} lead={t("استمتع بمرافق الفندق دون إقامة: بالساعة أو نصف يوم أو يوم كامل، للأفراد والعائلات والمجموعات.", "Use the hotel's facilities without staying the night: by the hour, half day or full day, alone, with family or as a group.")} />
+    <Band>{pass.length ? <div id="book" className="grid scroll-mt-24 gap-12 lg:grid-cols-2"><div><H2>{t("التذاكر", "Tickets")}</H2><PriceList l={l} rows={pass.map((s) => ({ id: s.id, name: t(s.nameAr, s.nameEn), note: [dn(s.department), s.passType && label("passType", s.passType, l), t(s.descriptionAr ?? "", s.descriptionEn ?? "")].filter(Boolean).join(t("، ", ", ")), price: gross(s.price), extra: s.childPrice !== null ? `${t("الطفل", "Child")} ${money(gross(s.childPrice), l)}` : undefined }))} /><p className="mt-4 text-sm text-mute">{t("الأسعار شاملة الضرائب والرسوم.", "Prices include taxes and fees.")}</p></div>
+      <div><H2>{t("احجز تذكرتك", "Book a ticket")}</H2><SiteForm l={l} action={buyTicket.bind(null, l)} submit={t("احجز التذكرة", "Book ticket")} fields={[x("serviceId", "التذكرة", "Ticket", "select", { half: false, options: pass.map((s) => [s.id, `${t(s.nameAr, s.nameEn)} (${money(gross(s.price), l)})`]) }), ...when(l, muscatDate()), x("adults", "البالغون", "Adults", "int", { min: 0, max: 50, value: "1" }), x("children", "الأطفال", "Children", "int", { min: 0, max: 50, value: "0" }), x("partyType", "نوع الزيارة", "Party", "select", { half: false, options: choices("party", l), value: "individual" }), ...who(l)]} /><p className="mt-4 text-sm text-mute">{t("تصلك التذكرة فوراً، والدفع عند الاستقبال.", "You get your ticket right away and pay at reception.")}</p></div></div> : <Ask l={l} phone={p?.phone}>{t("تذاكر الزيارات اليومية وأسعارها ستُنشر هنا قريباً. للزيارة الآن تواصل مع الفندق.", "Day tickets and prices will be published here soon. To visit now, contact the hotel.")}</Ask>}</Band></>;
+}

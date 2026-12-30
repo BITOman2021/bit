@@ -1,0 +1,12 @@
+import { eq, sql } from "drizzle-orm";
+import { notFound } from "next/navigation";
+import { Files } from "@/components/files";
+import { A, Badge, DL, Money, Num, Op, Page, Section, Table } from "@/components/ui";
+import { db, s } from "@/db/client";
+import { q } from "@/server/q";
+import { guard } from "@/server/web";
+export default async function P({ params }: { params: Promise<{ id: string }> }) {
+  const c = await guard("corporate.manage", "finance.view"), { t, l } = c, { id } = await params; if (!/^[0-9a-f-]{36}$/.test(id)) notFound(); const [a] = await db.select().from(s.corporateAccounts).where(eq(s.corporateAccounts.id, id)); if (!a) notFound();
+  const f = await q(sql`select f.id,f.number,f.title,f.status,coalesce((select sum(total) from charges where folio_id=f.id),0)::int ch,coalesce((select sum(amount) from payments where folio_id=f.id),0)::int pd from folios f where corporate_id=${id} order by created_at desc limit 200`);
+  return <Page title={a.name} back={["/admin/corporate", t("حسابات الشركات", "Company accounts")]} actions={<Op c={c} op="corp.save" text={t("تعديل", "Edit")} set={{ ...a }} cls="btn btn-line" />}><Section><DL items={[[t("المسؤول", "Contact"), a.contactName], [t("الهاتف", "Phone"), a.phone && <Num>{a.phone}</Num>], [t("البريد", "Email"), a.email], [t("السجل التجاري", "Commercial registration"), a.crNumber], [t("الرقم الضريبي", "VAT number"), a.vatNumber], [t("الخصم", "Discount"), <Num key="d">{a.discountBp / 100}%</Num>], [t("الحد الائتماني (ر.ع.)", "Credit limit (OMR)"), <Money key="m" v={a.creditLimit} />], [t("المستحق (ر.ع.)", "Balance due (OMR)"), <Money key="b" strong v={f.reduce((x, r) => x + r.ch - r.pd, 0)} />], [t("ملاحظات", "Notes"), a.notes]]} /></Section><Section pad={false} title={t("الحسابات المفتوحة والسابقة", "Accounts")}><Table empty={t("لا توجد حركة", "No activity yet")} head={[t("الحساب", "Account"), t("البيان", "Description"), t("الحالة", "Status"), { h: t("المستحق", "Charges"), end: true }, { h: t("المدفوع", "Paid"), end: true }, { h: t("الرصيد", "Balance"), end: true }]} rows={f.map((r) => [<A key="a" href={`/admin/folio/${r.id}`}><Num>{r.number}</Num></A>, r.title, <Badge key="s" g="folio" k={r.status} l={l} />, <Money key="c" v={r.ch} />, <Money key="p" v={r.pd} />, <Money key="b" v={r.ch - r.pd} strong />])} /></Section><Files c={c} type="corporate" id={id} title={t("العقود والمستندات", "Contracts and documents")} /></Page>;
+}

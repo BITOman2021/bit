@@ -1,0 +1,11 @@
+import { sql } from "drizzle-orm";
+import Link from "next/link";
+import { Filters } from "@/components/form";
+import { Num, Page, Section, Table } from "@/components/ui";
+import { fmtDateTime } from "@/lib/core";
+import { q } from "@/server/q";
+import { guard } from "@/server/web";
+export default async function P({ searchParams }: { searchParams: Promise<{ q?: string; day?: string; before?: string }> }) {
+  const c = await guard("audit.view"), { t, l } = c, p = await searchParams, like = `%${(p.q ?? "").trim().replace(/[%_\\]/g, "\\$&")}%`, b = Number(p.before) || 0, r = await q(sql`select * from audit_logs where true ${p.q ? sql`and (action ilike ${like} or actor_name ilike ${like} or entity_type ilike ${like} or details::text ilike ${like})` : sql``} ${/^\d{4}-\d{2}-\d{2}$/.test(p.day ?? "") ? sql`and (created_at at time zone 'Asia/Muscat')::date=${p.day}::date` : sql``} ${b ? sql`and id<${b}` : sql``} order by id desc limit 100`);
+  return <Page title={t("سجل التدقيق", "Audit log")} sub={t("لا يمكن تعديل السجل أو حذفه من النظام.", "Entries cannot be changed or deleted in the system.")}><Filters><label className="grow sm:max-w-sm"><span className="label">{t("بحث", "Search")}</span><input type="search" name="q" defaultValue={p.q} className="field" placeholder={t("الموظف أو الإجراء", "Employee or action")} /></label><label><span className="label">{t("اليوم", "Day")}</span><input type="date" name="day" defaultValue={p.day} className="field" /></label><button className="btn btn-soft">{t("بحث", "Search")}</button></Filters><Section pad={false}><Table empty={t("لا توجد سجلات", "No entries")} head={[t("الوقت", "Time"), t("المستخدم", "User"), t("الإجراء", "Action"), t("التفاصيل", "Details"), "IP"]} rows={r.map((x) => [fmtDateTime(x.created_at, l), x.actor_name, <code key="a" dir="ltr" className="text-xs">{x.action}</code>, <code key="d" dir="ltr" className="line-clamp-2 max-w-lg text-xs break-all text-mute">{x.details ? JSON.stringify(x.details) : ""}</code>, <Num key="i">{x.ip}</Num>])} /></Section>{r.length === 100 && <Link className="btn btn-line" href={`?${new URLSearchParams({ ...(p.q ? { q: p.q } : {}), ...(p.day ? { day: p.day } : {}), before: String(r.at(-1)!.id) })}`}>{t("الأقدم", "Older")}</Link>}</Page>;
+}

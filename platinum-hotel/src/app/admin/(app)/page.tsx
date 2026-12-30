@@ -1,0 +1,16 @@
+import { redirect } from "next/navigation";
+import { Bars, Lines } from "@/components/charts";
+import { AutoRefresh } from "@/components/form";
+import { Money, Num, Page, Section, Stat, Table } from "@/components/ui";
+import { db } from "@/db/client";
+import { fmtDate, muscatDate } from "@/lib/core";
+import { dashboard } from "@/server/services/reports";
+import { guard, session } from "@/server/web";
+export default async function P() {
+  const x = await session(); if (x && !x.employee.mustChangePassword && !x.actor.perms.has("dashboard.view")) redirect(x.actor.perms.has("housekeeping.operate") ? "/admin/housekeeping" : x.actor.perms.has("orders.operate") ? "/admin/pos" : x.actor.perms.has("maintenance.operate") ? "/admin/maintenance" : "/admin/account");
+  const c = await guard("dashboard.view"), { t, l } = c, day = muscatDate(), { ops: o, trend } = await dashboard(db, day), free = o.rooms - o.blocked, occ = free ? Math.round((o.occupied / free) * 100) : 0, fin = c.can("finance.view");
+  return <Page title={t("اليوم في الفندق", "Today at the hotel")} sub={fmtDate(day, l)}><AutoRefresh seconds={60} />
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-4"><Stat k={t("الإشغال", "Occupancy")} v={<><Num>{occ}%</Num> <span className="text-sm font-normal text-mute"><Num>{o.occupied}</Num> {t("من", "of")} <Num>{free}</Num></span></>} href="/admin/calendar" /><Stat k={t("وصول اليوم", "Arrivals today")} v={<Num>{o.arrivals}</Num>} href="/admin/front-desk" /><Stat k={t("مغادرة اليوم", "Departures today")} v={<Num>{o.departures}</Num>} href="/admin/front-desk" /><Stat k={t("حجوزات بانتظار التأكيد", "Bookings to confirm")} v={<Num>{o.pending}</Num>} t={o.pending ? "warn" : undefined} href="/admin/reservations?status=pending" /><Stat k={t("غرف تحتاج تنظيفاً", "Rooms to clean")} v={<Num>{o.dirty}</Num>} href="/admin/housekeeping" /><Stat k={t("طلبات صيانة مفتوحة", "Open maintenance")} v={<Num>{o.maintenance}</Num>} href="/admin/maintenance" /><Stat k={t("زوار داخل المرافق", "Visitors inside")} v={<Num>{o.visitors}</Num>} href="/admin/visitors" /><Stat k={t("طلبات قيد التنفيذ", "Orders in progress")} v={<Num>{o.orders}</Num>} href="/admin/pos" /></div>
+    <div className={`grid gap-5 ${fin ? "xl:grid-cols-2" : ""}`}>{fin && <Section title={t("الإيراد والمقبوضات، آخر 14 يوماً (ر.ع.)", "Revenue and collections, last 14 days (OMR)")}><Lines data={trend} unit={t("ر.ع.", "OMR")} rtl={l === "ar"} series={[{ key: "revenue", name: t("الإيراد", "Revenue") }, { key: "collected", name: t("المقبوضات", "Collected") }]} /></Section>}<Section title={t("الغرف المشغولة كل ليلة", "Rooms occupied each night")}><Bars data={trend} k="sold" name={t("غرف مشغولة", "Rooms occupied")} rtl={l === "ar"} max={o.rooms || undefined} /></Section></div>
+    <details className="panel"><summary className="px-4 py-3 text-sm font-medium">{t("عرض الأرقام في جدول", "Show the figures as a table")}</summary><Table empty="" head={[t("اليوم", "Day"), { h: t("غرف مشغولة", "Rooms occupied"), end: true }, ...(fin ? [{ h: t("الإيراد", "Revenue"), end: true }, { h: t("المقبوضات", "Collected"), end: true }] : [])]} rows={trend.map((r) => [fmtDate(r.day, l), <Num key="a">{r.sold}</Num>, ...(fin ? [<Money key="b" v={Math.round(r.revenue * 1000)} />, <Money key="c" v={Math.round(r.collected * 1000)} />] : [])])} /></details></Page>;
+}

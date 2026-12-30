@@ -1,0 +1,12 @@
+import { SiteForm } from "@/components/siteclient";
+import { Band, H2, Top } from "@/components/site";
+import { field, who } from "@/components/sitefields";
+import { contactUs, findBooking } from "@/server/actions/site";
+import { langOf, site, type Loc } from "@/server/site";
+export const generateMetadata = async ({ params }: Loc) => ({ title: langOf((await params).locale) === "ar" ? "اتصل بنا" : "Contact" });
+export default async function P({ params }: Loc) {
+  const l = langOf((await params).locale), t = (a: string, e: string) => (l === "ar" ? a : e), x = field(l), { p } = await site();
+  return <><Top l={l} title={t("اتصل بنا", "Contact us")} /><Band><div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]"><address className="space-y-5 text-lg not-italic"><p>{t(p?.addressAr ?? "الخوير، مسقط، سلطنة عُمان", p?.addressEn ?? "Al Khuwair, Muscat, Sultanate of Oman")}</p>{p?.phone && <p><span className="block text-sm text-mute">{t("الهاتف", "Phone")}</span><a className="num hover:text-gold" href={`tel:${p.phone}`}>{p.phone}</a></p>}{p?.whatsapp && <p><span className="block text-sm text-mute">{t("واتساب", "WhatsApp")}</span><a className="num hover:text-gold" href={`https://wa.me/${p.whatsapp.replace(/\D/g, "")}`}>{p.whatsapp}</a></p>}{p?.email && <p><span className="block text-sm text-mute">{t("البريد الإلكتروني", "Email")}</span><a className="hover:text-gold" href={`mailto:${p.email}`}>{p.email}</a></p>}<a className="btn btn-line" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p?.latitude ? `${p.latitude},${p.longitude}` : "Platinum Hotel Al Khuwair Muscat")}`}>{t("افتح الخريطة", "Open map")}</a></address>
+    <div><H2>{t("أرسل رسالة", "Send a message")}</H2><SiteForm l={l} action={contactUs.bind(null, l)} submit={t("إرسال الرسالة", "Send message")} thanks={t("وصلت رسالتك إلى الفندق وسنرد عليك.", "Your message has reached the hotel and we will reply.")} fields={[...who(l), x("message", "الرسالة", "Message", "textarea", { half: false, max: 2000 })]} /></div></div></Band>
+    <Band tint id="find"><div className="max-w-xl"><H2>{t("الاستعلام عن حجز", "Find a booking")}</H2><SiteForm l={l} action={findBooking.bind(null, l)} submit={t("عرض الحجز", "Show booking")} fields={[x("ref", "رقم الحجز", "Booking number", "text", { ltr: true, max: 30 }), x("phone", "الهاتف المسجل في الحجز", "Phone on the booking", "tel", { ltr: true })]} /></div></Band></>;
+}

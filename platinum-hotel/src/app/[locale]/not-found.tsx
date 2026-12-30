@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function N() { return <div className="wrap space-y-8 py-24"><div dir="rtl" lang="ar"><h1 className="text-3xl font-medium">هذه الصفحة غير موجودة</h1><Link className="btn btn-main mt-5" href="/ar">العودة إلى الرئيسية</Link></div><div dir="ltr" lang="en"><p className="font-display text-2xl">This page does not exist</p><Link className="btn btn-line mt-5" href="/en">Back to home</Link></div></div>; }

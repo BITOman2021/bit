@@ -1,0 +1,9 @@
+import Link from "next/link";
+import { Ask, Band, Top } from "@/components/site";
+import { fmtDate, omr } from "@/lib/core";
+import { langOf, offers, site, type Loc } from "@/server/site";
+export const generateMetadata = async ({ params }: Loc) => ({ title: langOf((await params).locale) === "ar" ? "العروض" : "Offers" });
+export default async function P({ params }: Loc) {
+  const l = langOf((await params).locale), t = (a: string, e: string) => (l === "ar" ? a : e), { p } = await site(), o = await offers();
+  return <><Top l={l} title={t("العروض", "Offers")} lead={o.length > 0 && t("للحجز المباشر عبر هذا الموقع أو مع الفندق.", "For direct bookings on this website or with the hotel.")} /><Band>{o.length ? <ul className="space-y-10">{o.map((x) => <li key={x.id} className="grid gap-6 border-t-4 border-gold pt-6 sm:grid-cols-[1fr_auto]"><div><h2 className="text-2xl font-medium">{t(x.nameAr, x.nameEn)}</h2><p className="mt-2 max-w-prose text-mute">{t(x.descriptionAr ?? "", x.descriptionEn ?? "")}</p><p className="mt-3">{t("للوصول من", "For arrivals from")} {fmtDate(x.startDate, l)} {t("إلى", "to")} {fmtDate(x.endDate, l)}{x.minNights > 1 && t(`، ${x.minNights} ليالٍ على الأقل`, `, at least ${x.minNights} nights`)}</p></div><div className="sm:text-end"><b className="num block font-display text-3xl font-medium text-gold">{x.type === "percent" ? `${x.value / 100}%` : `${omr(x.value)} ${t("ر.ع.", "OMR")}`}</b><span className="text-sm text-mute">{t("خصم بالرمز", "off with code")} <span className="num">{x.code}</span></span><Link className="btn btn-main mt-4 block" href={`/${l}/booking?promo=${encodeURIComponent(x.code)}`}>{t("احجز بهذا العرض", "Book this offer")}</Link></div></li>)}</ul> : <Ask l={l} phone={p?.phone}>{t("لا توجد عروض منشورة الآن. اسأل الفندق عن أسعار الإقامات الطويلة والمجموعات.", "There are no published offers right now. Ask the hotel about long stays and groups.")}</Ask>}</Band></>;
+}
