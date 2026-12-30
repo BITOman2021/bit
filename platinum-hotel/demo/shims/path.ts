@@ -1,0 +1,2 @@
+const join = (...a: string[]) => a.filter(Boolean).join("/").replace(/\/\.?\/+/g, "/"), basename = (p: string) => p.split("/").pop()!, extname = (p: string) => /\.[^.]*$/.exec(p)?.[0] ?? "", dirname = (p: string) => p.split("/").slice(0, -1).join("/"), resolve = (...a: string[]) => join(...a), sep = "/";
+export { basename, dirname, extname, join, resolve, sep }; export default { basename, dirname, extname, join, resolve, sep };

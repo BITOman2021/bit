@@ -28,6 +28,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@noble/hashes": "^2.5.1",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.12",
@@ -36,7 +38,9 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "buffer": "^6.0.3",
     "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.18",
     "typescript": "^5.9.3",
@@ -54,7 +58,10 @@
     "backup": "tsx scripts/backup.ts",
     "restore": "tsx scripts/restore.ts",
     "test": "vitest run",
-    "test:e2e": "tsx tests/e2e/prepare.ts && playwright test --trace off"
+    "test:e2e": "tsx tests/e2e/prepare.ts && playwright test --trace off",
+    "build:preview": "tsx demo/build.ts",
+    "test:preview-db": "vitest run -c demo/vitest.config.ts",
+    "test:preview": "playwright test -c demo/playwright.config.ts --trace off"
   },
   "overrides": {
     "unzipper": "^0.12.5",

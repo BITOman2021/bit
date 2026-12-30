@@ -8,7 +8,7 @@ import { BOOKING_DEFAULT, type BookingSettings } from "./reservations";
 /** Public listings disagree with each other, so these are offered in the wizard as unconfirmed suggestions and never applied by themselves. */
 export const SUGGESTIONS = [
   { field: "rooms", ar: "إجمالي الغرف", en: "Total units", values: [{ v: "90", src: "طلب المالك / owner brief" }, { v: "85", src: "Hotel listing sites" }] },
-  { field: "phone", ar: "الهاتف", en: "Phone", values: [{ v: "+96824392500", src: "Hotel listing sites" }] },
+  { field: "phone", ar: "الهاتف", en: "Phone", values: [{ v: "+96872450894", src: "رقم الحجز والاتصال من إدارة الفندق / from hotel management" }, { v: "+96824392500", src: "Hotel listing sites" }] },
   { field: "address", ar: "العنوان", en: "Address", values: [{ v: "Souk Al Khuwair Street, Al Khuwair, Muscat 112", src: "Tripadvisor" }, { v: "Dohat Al Adab Street, Al Khuwair", src: "Other listings" }] },
   { field: "checkIn", ar: "وقت الدخول", en: "Check-in time", values: [{ v: "14:00", src: "Hotel listing sites" }] },
   { field: "checkOut", ar: "وقت المغادرة", en: "Check-out time", values: [{ v: "12:00", src: "Hotel listing sites" }, { v: "13:00", src: "Hotel listing sites" }] },
