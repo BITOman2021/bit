@@ -2,7 +2,7 @@ import { and, eq, inArray, sql } from "drizzle-orm";
 import { s, type Tx } from "@/db/client";
 import { addDays, eachNight, fail, fmtDate, money, muscatDate, normalizePhone, nightsBetween } from "@/lib/core";
 import { audit, need, nextNumber, property, setting, token, WEBSITE, type Actor } from "./context";
-import { businessDay, closeFolio, computeTax, folioTotals, openFolio, postCharge, taxSettings } from "./finance";
+import { businessDay, closeFolio, computeTax, folioTotals, invoiceRest, openFolio, postCharge, taxSettings } from "./finance";
 import { availability, lockTypes, minFree, nightlyPrices } from "./rooms";
 import { notify } from "./notify";
 
@@ -193,6 +193,7 @@ export async function checkOut(tx: Tx, a: Actor, v: { id: string; toCompany?: bo
     const [c] = await tx.select().from(s.corporateAccounts).where(eq(s.corporateAccounts.id, r.corporateId!)).for("update"); const owed = await corporateBalance(tx, c.id); // includes this folio
     if (owed > c.creditLimit) fail("المبلغ يتجاوز الحد الائتماني للشركة", "This exceeds the company credit limit", "CREDIT_LIMIT");
   }
+  await invoiceRest(tx, a, r.folioId);
   const rows = (await roomsOf(tx, v.id)).filter((x) => x.checkedInAt && !x.checkedOutAt);
   await tx.execute(sql`delete from room_allocations where reservation_room_id in (select id from reservation_rooms where reservation_id=${r.id})`);
   await tx.update(s.reservationRooms).set({ checkedOutAt: new Date(), holding: false, checkOut: end }).where(eq(s.reservationRooms.reservationId, r.id));

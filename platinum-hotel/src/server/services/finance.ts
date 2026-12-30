@@ -157,6 +157,11 @@ export async function closeFolio(tx: Tx, a: Actor, id: string) {
   await tx.update(s.folios).set({ status: "closed", closedAt: new Date() }).where(eq(s.folios.id, id)); await audit(tx, a, "folio.close", "folio", id);
 }
 
+/** Invoice whatever is left on the folio; a folio already fully invoiced is left as it is. */
+export async function invoiceRest(tx: Tx, a: Actor, folioId: string) {
+  try { return await issueInvoice(tx, a, folioId); } catch (e) { if ((e as { code?: string }).code === "NOTHING_TO_INVOICE") return null; throw e; }
+}
+
 /* ───── expenses & bank ───── */
 export async function recordExpense(tx: Tx, a: Actor, v: { category: string; department?: string; eventId?: string; vendor?: string; description: string; amount: number; method: "cash" | "card" | "bank_transfer" | "cheque"; reference?: string }) {
   if (v.eventId) need(a, "events.manage", "finance.manage"); else need(a, "finance.manage");
