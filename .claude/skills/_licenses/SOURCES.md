@@ -10,3 +10,12 @@
 
 Skipped: remotion/.agents/skills (Remotion maintainers' internal repo workflows), lemo-opuscar/tools/directory (duplicate plugin-directory edition).
 OpenMontage-dependent skills (need that repo cloned): video_toolkit, openmontage-remotion, acestep, ltx2, elevenlabs.
+
+# Added 2026-12-30
+
+| Source | Commit | Skills | License |
+|---|---|---|---|
+| haidrrrry/claude-remotion-skill | bab811d | remotion-motion-graphics | MIT |
+| zarazhangrui/frontend-slides | 9906a34 | frontend-slides | MIT |
+
+remotion-motion-graphics covers art direction only. Where it conflicts with the official remotion-* skills on API (e.g. it says `<OffthreadVideo>`, they say `<Video>` from `@remotion/media`), follow the official skills.
