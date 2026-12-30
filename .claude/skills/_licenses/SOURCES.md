@@ -10,3 +10,9 @@
 
 Skipped: remotion/.agents/skills (Remotion maintainers' internal repo workflows), lemo-opuscar/tools/directory (duplicate plugin-directory edition).
 OpenMontage-dependent skills (need that repo cloned): video_toolkit, openmontage-remotion, acestep, ltx2, elevenlabs.
+
+# Presentation skills (2026-12-30)
+
+| Source | Commit | Skills | License |
+|---|---|---|---|
+| zarazhangrui/frontend-slides | 9906a34 | frontend-slides | MIT |
