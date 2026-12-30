@@ -1,0 +1,62 @@
+export const DEPARTMENTS = [
+  { code: "rooms", ar: "الغرف والأجنحة", en: "Rooms & suites", cat: "accommodation" },
+  { code: "restaurant", ar: "المطعم", en: "Restaurant", cat: "restaurant" },
+  { code: "pool", ar: "المسبح", en: "Swimming pool", cat: "pool" },
+  { code: "events", ar: "قاعة المناسبات", en: "Events hall", cat: "events" },
+  { code: "day_use", ar: "الزوار والاستخدام اليومي", en: "Daily visitors & day use", cat: "daily_visitors" },
+  { code: "meetings", ar: "غرف الاجتماعات", en: "Meeting rooms", cat: "meetings" },
+  { code: "transport", ar: "خدمات النقل", en: "Transportation", cat: "transport" },
+  { code: "laundry", ar: "المغسلة", en: "Laundry", cat: "laundry" },
+  { code: "spa", ar: "السبا", en: "Spa", cat: "spa" },
+  { code: "gym", ar: "النادي الرياضي", en: "Gym", cat: "gym" },
+  { code: "cafe", ar: "المقهى", en: "Café", cat: "cafe" },
+] as const;
+export type Dept = (typeof DEPARTMENTS)[number]["code"];
+export const CATEGORIES = DEPARTMENTS.map((d) => ({ code: d.cat as string, ar: d.code === "rooms" ? "الإقامة" : d.ar, en: d.code === "rooms" ? "Accommodation" : d.en }));
+
+export const PERMISSIONS = [
+  ["dashboard.view", "عرض لوحة التحكم", "View dashboard", "general"],
+  ["property.manage", "إعداد الفندق والضرائب", "Configure the hotel and taxes", "property"],
+  ["rooms.manage", "إدارة الغرف والأسعار", "Manage rooms and rates", "property"],
+  ["content.manage", "إدارة صور ومحتوى الموقع والعروض", "Manage photos, website content and offers", "property"],
+  ["reservations.view", "عرض الحجوزات والنزلاء", "View reservations and guests", "front"],
+  ["reservations.manage", "إنشاء وتعديل الحجوزات", "Create and change reservations", "front"],
+  ["frontdesk.operate", "تسجيل الدخول والمغادرة", "Check guests in and out", "front"],
+  ["corporate.manage", "إدارة حسابات الشركات", "Manage corporate accounts", "front"],
+  ["visitors.manage", "تذاكر الزوار والدخول", "Visitor tickets and entry", "ops"],
+  ["services.operate", "تشغيل حجوزات الخدمات", "Operate service bookings", "ops"],
+  ["services.manage", "إعداد الخدمات والأسعار", "Configure services and prices", "ops"],
+  ["orders.operate", "تشغيل الطلبات والمبيعات", "Operate orders and sales", "ops"],
+  ["products.manage", "إدارة المنتجات والمخزون", "Manage products and stock", "ops"],
+  ["events.view", "عرض الفعاليات", "View events", "events"],
+  ["events.manage", "إدارة الفعاليات والقاعات", "Manage events and venues", "events"],
+  ["housekeeping.operate", "مهام التدبير الفندقي", "Housekeeping tasks", "ops"],
+  ["maintenance.operate", "طلبات الصيانة", "Maintenance requests", "ops"],
+  ["finance.collect", "استلام المدفوعات", "Take payments", "finance"],
+  ["finance.view", "عرض السجلات المالية", "View financial records", "finance"],
+  ["finance.manage", "المصروفات والبنك والفواتير", "Expenses, bank and invoices", "finance"],
+  ["finance.refund", "الاسترداد وعكس القيود", "Refund and reverse entries", "finance"],
+  ["finance.close", "الإقفال اليومي", "Close the day", "finance"],
+  ["reports.view", "عرض وتصدير التقارير", "View and export reports", "finance"],
+  ["whatsapp.operate", "صندوق واتساب", "WhatsApp inbox", "comms"],
+  ["whatsapp.manage", "قوالب واتساب", "WhatsApp templates", "comms"],
+  ["staff.manage", "الموظفون والأدوار والورديات", "Staff, roles and shifts", "admin"],
+  ["audit.view", "سجل التدقيق", "Audit log", "admin"],
+  ["system.backup", "النسخ الاحتياطي", "Backups", "admin"],
+  ["departments.all", "الوصول إلى جميع الأقسام", "Access every department", "admin"],
+] as const;
+export type Perm = (typeof PERMISSIONS)[number][0];
+const ALL = PERMISSIONS.map((p) => p[0]) as Perm[];
+export const ROLES: { code: string; ar: string; en: string; perms: Perm[] }[] = [
+  { code: "admin", ar: "مدير النظام", en: "System administrator", perms: ALL },
+  { code: "general_manager", ar: "المدير العام", en: "General manager", perms: ALL.filter((p) => p !== "system.backup") },
+  { code: "front_office", ar: "مكتب الاستقبال", en: "Front office", perms: ["dashboard.view", "reservations.view", "reservations.manage", "frontdesk.operate", "visitors.manage", "services.operate", "orders.operate", "events.view", "housekeeping.operate", "maintenance.operate", "finance.collect", "whatsapp.operate", "departments.all"] },
+  { code: "reservations", ar: "موظف الحجوزات", en: "Reservations agent", perms: ["dashboard.view", "reservations.view", "reservations.manage", "corporate.manage", "events.view", "whatsapp.operate"] },
+  { code: "finance", ar: "المالية", en: "Finance", perms: ["dashboard.view", "reservations.view", "events.view", "finance.collect", "finance.view", "finance.manage", "finance.refund", "finance.close", "reports.view", "departments.all"] },
+  { code: "department_staff", ar: "موظف قسم", en: "Department staff", perms: ["orders.operate", "services.operate", "visitors.manage", "finance.collect", "maintenance.operate"] },
+  { code: "department_head", ar: "رئيس قسم", en: "Department head", perms: ["dashboard.view", "orders.operate", "services.operate", "visitors.manage", "finance.collect", "maintenance.operate", "products.manage", "services.manage"] },
+  { code: "events_coordinator", ar: "منسق الفعاليات", en: "Events coordinator", perms: ["dashboard.view", "events.view", "events.manage", "finance.collect"] },
+  { code: "housekeeping", ar: "التدبير الفندقي", en: "Housekeeping", perms: ["housekeeping.operate", "maintenance.operate"] },
+  { code: "maintenance", ar: "الصيانة", en: "Maintenance", perms: ["maintenance.operate"] },
+  { code: "auditor", ar: "المدقق", en: "Auditor", perms: ["dashboard.view", "reservations.view", "events.view", "finance.view", "reports.view", "audit.view", "departments.all"] },
+];
