@@ -1,0 +1,18 @@
+:root {
+  --gsw-navy: #14254A;
+  --gsw-navy-deep: #0B1631;
+  --gsw-navy-mid: #22386A;
+  --gsw-gold: #C9A24A;
+  --gsw-gold-light: #E3C27A;
+  --gsw-gold-dark: #7D5F1C;
+  --gsw-charcoal: #3B3F46;
+  --gsw-text: #2A2F3A;
+  --gsw-muted: #6B7180;
+  --gsw-rule: #ECEFF4;
+  --gsw-cream: #F4EFE2;
+
+  --gsw-display: "Playfair Display", serif;
+  --gsw-body: "Inter", "Tajawal", sans-serif;
+  --gsw-ar: "Tajawal", "Inter", sans-serif;
+  --gsw-ar-display: "Amiri", serif;
+}
