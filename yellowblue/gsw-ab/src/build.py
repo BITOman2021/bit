@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""build.py WORKDIR OUT.mp4 - one recorded voice per character; picture is re-timed phrase by phrase so mouths follow it.
+"""build.py WORKDIR OUT.mp4 [en] - ("en" = English on-screen text, same Arabic voices) one recorded voice per character; picture is re-timed phrase by phrase so mouths follow it.
 WORKDIR needs font/ (see overlays.js)."""
 import subprocess as sp,sys,os,json,cv2,numpy as np
 from multiprocessing import Pool
@@ -12,6 +12,8 @@ L=[('cat',0,.95,.14,.90,0),('cat',1.27,2.40,1.12,1.88,0),('cat',2.71,5.72,2.24,4
 ('man',8.34,10.58,o2+17.80,o2+20.14,5),('man',10.88,11.99,o2+20.54,o2+21.40,6),('man',12.10,13.30,o2+21.66,o2+22.62,6),('man',13.37,14.91,o2+22.86,o2+24.24,6),
 ('man',15.09,15.91,o2+24.52,o2+25.32,-2),('man',16.01,17.00,o2+25.72,o2+26.50,-2),('man',17.08,18.15,o2+26.90,o2+27.74,-2),('man',18.24,19.21,o2+28.10,o2+28.84,-2)]
 T=["نَفْسُ الْبَلَاطِ، وَنَفْسُ الشَّكْلِ!","أَيُّ حَمَّامٍ سَيَحْتَاجُ<br>إِلَى إِصْلَاحٍ بَعْدَ سَنَةٍ؟","الثَّانِي! لِأَنَّ مَوَاسِيرَهُ لَمْ تُفْحَصْ<br>بِالضَّغْطِ قَبْلَ التَّرْكِيبِ","التَّسْرِيبُ يَبْدَأُ صَغِيرًا<br>ثُمَّ يَكْسِرُ الْبَلَاطَ","اِفْحَصِ الْعَمَلَ<br>قَبْلَ أَنْ تُغْلِقَ مَكَانَهُ!","شَرِكَةُ الْجَنَاحِ الثَّلْجِيِّ الْعَالَمِيَّةُ","صَوِّرْ حَمَّامَكَ، وَاكْتُبْ مِنْطَقَتَكَ<br>وَأَرْسِلْهَا عَبْرَ وَاتْسَاب"]
+EN=sys.argv[3:]==['en']
+if EN:T=["Same tiles, same look!","Which bathroom will need<br>repairs in a year?","The second! Its pipes weren't<br>pressure tested before tiling","A leak starts small,<br>then it breaks the tiles","Check the work<br>before you close it up!","Global Snow Wing","Photograph your bathroom, add<br>your area, send it on WhatsApp"]
 def pcm(f,af='anull'):
     return np.frombuffer(sp.run(['ffmpeg','-v','error','-i',f,'-af',af,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,'f4').copy()
 def frames():
@@ -51,7 +53,7 @@ if __name__=='__main__':
     END=o+1.15;D=END+3.9;ve=pv+1.15;an.append((END+.6,min(ve+.6,len(frames())/24)));an.append((D,an[-1][1]))
     N=round(D*24);ts=np.interp(np.arange(N)/24,*zip(*an));cut=int((END+.5)*24);print('END',round(END,2),'D',round(D,2),{k:[round(z,2) for z in v] for k,v in C.items()})
     S=[[max(C[g][0]-.06,.05),C[g][1]+.1,T[g]]+([372] if g==3 else []) for g in range(7)]
-    json.dump(S,open('subs.json','w'),ensure_ascii=False);R=[sp.Popen(['node',H+'/overlays.js',W])]
+    json.dump(S,open('subs.json','w'),ensure_ascii=False);R=[sp.Popen(['node',H+'/overlays.js',W]+(['en'] if EN else []))]
     with Pool(4) as po:po.map(work,[(i,c) for i,c in enumerate(np.array_split(ts,4))])
     assert R[0].wait()==0
     # drip in the clue shot
