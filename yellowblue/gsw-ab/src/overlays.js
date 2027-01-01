@@ -6,7 +6,7 @@ const ff=(r,w)=>`@font-face{font-family:Tj;font-weight:${w};src:url(data:font/wo
 const css=[['arabic',700],['latin',700]].map(x=>ff(...x)).join('')+`*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;font-family:Tj;font-weight:700;text-align:center}.a{position:absolute;left:0;right:0}`;
 const num=s=>`<span style="direction:ltr;unicode-bidi:isolate;letter-spacing:4px">${s}</span>`;
 const logo=`data:image/png;base64,${b(path.join(__dirname,'../assets/gsw-primary.png'))}`;
-const sub=t=>`<div class=a style="top:1500px;padding:0 70px"><span style="display:inline-block;background:#0b1d3ae6;color:#fff;border-radius:26px;padding:16px 40px 12px;font-size:56px;line-height:1.55">${t}</span></div>`;
+const sub=(t,y=1500)=>`<div class=a style="top:${y}px;padding:0 70px"><span style="display:inline-block;background:#0b1d3ae6;color:#fff;border-radius:26px;padding:16px 40px 12px;font-size:56px;line-height:1.55">${t}</span></div>`;
 const S={
  quiz:`<div class=a style="top:300px"><span style="display:inline-block;background:#0b1d3a;border:5px solid #d9a93c;color:#fff;border-radius:60px;padding:26px 80px 16px;font-size:130px;line-height:1.2">1 أم 2؟</span></div>`,
  phone:`<div class=a style="top:1290px"><span style="display:inline-block;background:#0b1d3a;border:5px solid #d9a93c;border-radius:50px;padding:26px 60px 18px;color:#fff"><div style="font-size:54px;line-height:1.3;color:#f3cf74">واتساب</div><div style="font-size:112px;line-height:1.2">${num(PHONE)}</div></span></div>`,
@@ -14,7 +14,7 @@ const S={
  <div class=a style="top:780px;color:#0b1d3a;font-size:84px;line-height:1.5">صَوِّرْ حَمَّامَكَ<br>وَاكْتُبْ مِنْطَقَتَكَ</div>
  <div style="position:absolute;left:110px;right:110px;top:1085px;background:#0b1d3a;border:5px solid #d9a93c;border-radius:50px;padding:34px 0 22px;color:#fff"><div style="font-size:60px;line-height:1.3;color:#f3cf74">واتساب</div><div style="font-size:136px;line-height:1.2">${num(PHONE)}</div></div>
  <div class=a style="top:1430px;color:#0b1d3a;font-size:54px;line-height:1.5">شركة الجناح الثلجي العالمية</div>`};
-const sj=path.join(W,'subs.json');if(fs.existsSync(sj))JSON.parse(fs.readFileSync(sj)).forEach((x,i)=>S['s'+i]=sub(x[2]));
+const sj=path.join(W,'subs.json');if(fs.existsSync(sj))JSON.parse(fs.readFileSync(sj)).forEach((x,i)=>S['s'+i]=sub(x[2],x[3]));
 (async()=>{const br=await chromium.launch(),p=await br.newPage({viewport:{width:1080,height:1920}});
 for(const k in S){await p.setContent(`<style>${css}</style><div dir=rtl>${S[k]}</div>`);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(60);await p.screenshot({path:`${W}/ov/${k}.png`,omitBackground:true});}
 await br.close();})();
