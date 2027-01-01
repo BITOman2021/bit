@@ -40,7 +40,7 @@ def work(a):
 if __name__=='__main__':
     os.chdir(W);V={}
     for k,f,t in(('cat','voice-cat.mp3',CAT),('man','voice-man.mp3',MAN)):
-        x=pcm(A+f,f'highpass=f=70,atempo={t}');V[k]=x/np.sqrt(np.mean(x[np.abs(x)>.02]**2))*.14
+        x=pcm(A+f,'highpass=f=70,aresample=48000,'+(f'asetrate={int(48000*1.16)},aresample=48000,atempo={t/1.16}' if k=='cat' else f'atempo={t}'));V[k]=x/np.sqrt(np.mean(x[np.abs(x)>.02]**2))*.14
     o=.14;pv=.14;an=[(0,0)];C={};mix=np.zeros(SR*50,'f4')
     for v,s,e,a,b,g in L:
         t={'cat':CAT,'man':MAN}[v]
